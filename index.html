@@ -282,30 +282,39 @@ const placer=async t=>{if(!isFinite(t))return;vise=t;if(son.seekable.length&&son
 const mmss=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
 /* position de défilement où la pochette i est pile au centre */
 const o0=()=>{const c=flux.children[0];if(!c)return 0;const a=c.getBoundingClientRect(),b=flux.getBoundingClientRect();return a.left-b.left+flux.scrollLeft+a.width/2-flux.clientWidth/2};
-const pente=()=>{img=0;const b=flux.children,pas=b[0]?.getBoundingClientRect().width;if(!pas)return;const x=((vise2===null?flux.scrollLeft:xf)-o0())/pas,T=b[0].offsetHeight;
+const pente=()=>{img=0;const b=flux.children,pas=b[0]?.getBoundingClientRect().width;if(!pas)return;const xv=vise2===null?flux.scrollLeft:xf,off=flux.scrollLeft-xv,x=(xv-o0())/pas;window.__x=xv;const T=b[0].offsetHeight;
   [...b].forEach((e,i)=>{let k=i-x;if(Math.abs(k)<.02)k=0;const c=Math.max(-1,Math.min(1,k)),a=Math.abs(c),q=e.firstChild;
-    q.style.transform=`perspective(${T*2.6}px) translate3d(${c*T*.36}px,0,${-a*T*.42}px) rotateY(${-c*58}deg)`;q.style.setProperty('--voile',Math.min(.75,Math.max(0,Math.abs(k)-.6)*.16));e.style.zIndex=100-Math.round(Math.abs(k)*10)});
+    q.style.transform=`translateX(${off}px) perspective(${T*2.6}px) translate3d(${c*T*.36}px,0,${-a*T*.42}px) rotateY(${-c*58}deg)`;q.style.setProperty('--voile',Math.min(.75,Math.max(0,Math.abs(k)-.6)*.16));e.style.zIndex=100-Math.round(Math.abs(k)*10)});
   const n=Math.max(0,Math.min(b.length-1,Math.round(x)));if(n!==alb){alb=n;fiche()}};
 flux.addEventListener('scroll',()=>{if(vise2===null)img||=requestAnimationFrame(pente)},{passive:true});
 new ResizeObserver(()=>{if(flux.children[0]&&vise2===null){flux.scrollLeft=o0()+alb*flux.children[0].getBoundingClientRect().width;pente()}}).observe(flux);
 const doux=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth';
 /* glisse : la position suit la cible avec un léger retard, puis se cale sur une pochette */
 let vise2=null,anim=0,arret=0;const pasF=()=>flux.children[0].getBoundingClientRect().width,maxF=()=>flux.scrollWidth-flux.clientWidth;
-/* trackpad : chaque geste vise directement une pochette ; un ressort amorti y mène sans à-coup, la vitesse est gardée quand la cible change */
-let xf=0,vit=0,av2=0,depart=0,dernier=0,brut=0;
-const glisse=t=>{anim=0;if(vise2===null)return;let dt=Math.min(.034,(t-(av2||t-16))/1000);av2=t;
-  const w=15;for(let k=0;k<2;k++){const h=dt/2,a=w*w*(vise2-xf)-2*w*vit;vit+=a*h;xf+=vit*h}
-  if(Math.abs(vise2-xf)<.25&&Math.abs(vit)<4){xf=vise2;vit=0;flux.scrollLeft=xf;vise2=null;av2=0;pente();return}
+/* trackpad : pendant le geste, les pochettes suivent avec leur élan ; quand l'élan faiblit, on choisit la pochette d'arrivée
+   dans le sens du mouvement, assez loin pour ne jamais repartir en arrière, et un ressort amorti y glisse en gardant la vitesse */
+let gdep=0,xf=0,vit=0,av2=0,dernier=0,pic=0,pose=false,ws=16,fin2=0;
+const glisse=t=>{anim=0;if(vise2===null)return;const dt=Math.min(.034,(t-(av2||t-16))/1000);av2=t;
+  for(let k=0;k<3;k++){const h=dt/3,a=ws*ws*(vise2-xf)-2*ws*vit;vit+=a*h;xf+=vit*h}
+  if(pose&&Math.abs(vise2-xf)<.2&&Math.abs(vit)<3){xf=vise2;vit=0;flux.scrollLeft=xf;vise2=null;av2=0;pente();return}
   flux.scrollLeft=xf;pente();anim=requestAnimationFrame(glisse)};
 const viser=t=>{if(vise2===null){xf=flux.scrollLeft;vit=0;av2=0}vise2=Math.max(0,Math.min(maxF(),t));if(!anim)anim=requestAnimationFrame(glisse)};
+const poser=(elan=0)=>{const o=o0(),p=pasF(),v=vit,fait=xf-gdep;let dir=Math.abs(v)<60&&!elan?0:Math.sign(v||elan);
+  if(!dir&&Math.abs(fait)>p*.2)dir=Math.sign(fait); /* geste lent mais net : on avance */
+  /* là où l'élan nous porterait, puis la pochette suivante dans ce sens */
+  const loin=xf+v/9+elan,q=(loin-o)/p;let n=dir>0?Math.ceil(q-.05):dir<0?Math.floor(q+.05):Math.round(q);
+  n=Math.max(0,Math.min(albums.length-1,n));const t=Math.round(o+n*p),D=Math.abs(t-xf);
+  /* raideur choisie pour que la vitesse ne fasse que décroître, sans dépasser la pochette */
+  ws=v*Math.sign(t-xf)>20&&D>1?Math.max(3,Math.min(22,1.5*Math.abs(v)/D)):3.6;pose=true;viser(t)};
 const caler=()=>{};
 flux.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();
-  const now=performance.now(),o=o0(),p=pasF();if(now-dernier>220){depart=Math.round(((vise2??flux.scrollLeft)-o)/p);brut=0}dernier=now;
-  brut+=e.deltaX*(e.deltaMode===1?40:1)*.45/p;
-  /* un cinquième de pochette suffit pour changer ; au plus deux par geste */
-  const n=Math.max(-2,Math.min(2,brut>0?Math.ceil(brut-.2):Math.floor(brut+.2)));
-  viser(o+(depart+n)*p)},{passive:false});
-const aller=(i,b=doux())=>{i=Math.max(0,Math.min(albums.length-1,i));if($('#lecteur').hidden){alb=i;return}const t=o0()+i*pasF();if(b==='instant'){cancelAnimationFrame(anim);anim=0;vise2=null;vit=0;flux.scrollLeft=t;pente()}else viser(t)};
+  const now=performance.now(),d=e.deltaX*(e.deltaMode===1?40:1)*.6,ad=Math.abs(d);
+  if(now-dernier>200){pic=0;pose=false;ws=16;gdep=vise2??flux.scrollLeft}dernier=now;clearTimeout(fin2);
+  if(pose)return; /* la traîne d'inertie du Mac est déjà prise en compte */
+  if(ad>pic)pic=ad;
+  if(pic>6&&ad<pic*.7){poser(d*6);return} /* l'élan retombe : on vise l'arrivée */
+  viser((vise2??flux.scrollLeft)+d);fin2=setTimeout(()=>{if(!pose)poser()},90)},{passive:false});
+const aller=(i,b=doux())=>{i=Math.max(0,Math.min(albums.length-1,i));if($('#lecteur').hidden){alb=i;return}const t=Math.round(o0()+i*pasF());pose=true;ws=11;if(b==='instant'){cancelAnimationFrame(anim);anim=0;vise2=null;vit=0;flux.scrollLeft=t;pente()}else viser(t)};
 const enCours=(a,n)=>choisi&&choisi[0]===a&&choisi[1]===n;
 function fiche(){const a=albums[alb];$('#alb').textContent=d(a.t);$('#alb-s').textContent=d(a.s);$('#etat').textContent=a.a||d(ANNEE).replace(/^./,c=>c.toUpperCase());
   $('#pistes').replaceChildren(...a.sons.map((m,n)=>{const b=el('button',{onclick:()=>enCours(alb,n)&&son.hasAttribute('src')?bascule():lire(alb,n)},el('b',{style:'font-weight:inherit',textContent:d(m.t)}),el('span',{textContent:m.src?m.d||'':d(['Coming soon','À venir'])}));b.setAttribute('aria-current',!!enCours(alb,n));return el('li',{},b)}));
