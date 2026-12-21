@@ -291,20 +291,21 @@ new ResizeObserver(()=>{if(flux.children[0]&&vise2===null){flux.scrollLeft=o0()+
 const doux=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth';
 /* glisse : la position suit la cible avec un léger retard, puis se cale sur une pochette */
 let vise2=null,anim=0,arret=0;const pasF=()=>flux.children[0].getBoundingClientRect().width,maxF=()=>flux.scrollWidth-flux.clientWidth;
-/* trackpad : on suit le geste avec un léger retard, au plus deux pochettes par geste, puis on se pose sur la plus proche */
-let xf=0,av2=0,depart=0,dernier=0,sens=0;
-const glisse=t=>{anim=0;if(vise2===null)return;const dt=Math.min(64,t-(av2||t-16));av2=t;const dx=vise2-xf;
-  if(Math.abs(dx)<.4){xf=vise2;flux.scrollLeft=xf;vise2=null;av2=0;pente();return}
-  xf+=dx*(1-Math.exp(-dt/110));flux.scrollLeft=xf;pente();anim=requestAnimationFrame(glisse)};
-const viser=t=>{if(vise2===null){xf=flux.scrollLeft;av2=0}vise2=Math.max(0,Math.min(maxF(),t));flux.style.scrollSnapType='none';if(!anim)anim=requestAnimationFrame(glisse)};
-const caler=()=>{const o=o0(),p=pasF(),q=((vise2??xf)-o)/p,f=q-Math.floor(q);
-  /* un petit geste suffit pour passer à la pochette suivante dans son sens */
-  const n=sens>0?(f>.18?Math.ceil(q):Math.floor(q)):sens<0?(f<.82?Math.floor(q):Math.ceil(q)):Math.round(q);viser(o+n*p);sens=0};
+/* trackpad : chaque geste vise directement une pochette ; un ressort amorti y mène sans à-coup, la vitesse est gardée quand la cible change */
+let xf=0,vit=0,av2=0,depart=0,dernier=0,brut=0;
+const glisse=t=>{anim=0;if(vise2===null)return;let dt=Math.min(.034,(t-(av2||t-16))/1000);av2=t;
+  const w=15;for(let k=0;k<2;k++){const h=dt/2,a=w*w*(vise2-xf)-2*w*vit;vit+=a*h;xf+=vit*h}
+  if(Math.abs(vise2-xf)<.25&&Math.abs(vit)<4){xf=vise2;vit=0;flux.scrollLeft=xf;vise2=null;av2=0;pente();return}
+  flux.scrollLeft=xf;pente();anim=requestAnimationFrame(glisse)};
+const viser=t=>{if(vise2===null){xf=flux.scrollLeft;vit=0;av2=0}vise2=Math.max(0,Math.min(maxF(),t));if(!anim)anim=requestAnimationFrame(glisse)};
+const caler=()=>{};
 flux.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();
-  const now=performance.now(),p=pasF();if(now-dernier>220){depart=vise2??flux.scrollLeft;sens=0}dernier=now;
-  const d=e.deltaX*(e.deltaMode===1?40:1)*.45;if(d)sens=Math.sign(d);
-  viser(Math.max(depart-2*p,Math.min(depart+2*p,(vise2??flux.scrollLeft)+d)));clearTimeout(arret);arret=setTimeout(caler,110)},{passive:false});
-const aller=(i,b=doux())=>{i=Math.max(0,Math.min(albums.length-1,i));if($('#lecteur').hidden){alb=i;return}const t=o0()+i*pasF();if(b==='instant'){cancelAnimationFrame(anim);anim=0;vise2=null;flux.scrollLeft=t;pente()}else viser(t)};
+  const now=performance.now(),o=o0(),p=pasF();if(now-dernier>220){depart=Math.round(((vise2??flux.scrollLeft)-o)/p);brut=0}dernier=now;
+  brut+=e.deltaX*(e.deltaMode===1?40:1)*.45/p;
+  /* un cinquième de pochette suffit pour changer ; au plus deux par geste */
+  const n=Math.max(-2,Math.min(2,brut>0?Math.ceil(brut-.2):Math.floor(brut+.2)));
+  viser(o+(depart+n)*p)},{passive:false});
+const aller=(i,b=doux())=>{i=Math.max(0,Math.min(albums.length-1,i));if($('#lecteur').hidden){alb=i;return}const t=o0()+i*pasF();if(b==='instant'){cancelAnimationFrame(anim);anim=0;vise2=null;vit=0;flux.scrollLeft=t;pente()}else viser(t)};
 const enCours=(a,n)=>choisi&&choisi[0]===a&&choisi[1]===n;
 function fiche(){const a=albums[alb];$('#alb').textContent=d(a.t);$('#alb-s').textContent=d(a.s);$('#etat').textContent=a.a||d(ANNEE).replace(/^./,c=>c.toUpperCase());
   $('#pistes').replaceChildren(...a.sons.map((m,n)=>{const b=el('button',{onclick:()=>enCours(alb,n)&&son.hasAttribute('src')?bascule():lire(alb,n)},el('b',{style:'font-weight:inherit',textContent:d(m.t)}),el('span',{textContent:m.src?m.d||'':d(['Coming soon','À venir'])}));b.setAttribute('aria-current',!!enCours(alb,n));return el('li',{},b)}));
@@ -336,7 +337,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mini-l').hidden){e.stop
 $('#mini-x').onclick=()=>{son.pause();son.removeAttribute('src');son.load();choisi=null;$('#avance').disabled=true;$('#avance').value=0;$('#avance').style.setProperty('--p','0%');$('#t1').textContent=$('#t2').textContent='0:00';fiche();mini()};
 $('#avance').oninput=e=>{placer(e.target.value/1000*son.duration)};
 function musique(p){
-  flux.replaceChildren(...albums.map((a,i)=>{const b=el('button',{onclick:()=>i!==alb?aller(i):choisi&&choisi[0]===i?bascule():lire(i,0)},el('span',{className:'pochette'},visuel(a,0,'(min-width:1000px) 30vw, 64vw')));b.setAttribute('aria-label',`${d(a.t)}, ${i+1} / ${albums.length}`);return b}));
+  flux.replaceChildren(...albums.map((a,i)=>{const b=el('button',{onclick:()=>aller(i)},el('span',{className:'pochette'},visuel(a,0,'(min-width:1000px) 30vw, 64vw')));b.setAttribute('aria-label',`${d(a.t)}, ${i+1} / ${albums.length}`);return b}));
   montrer('#lecteur');if(p)alb=albums.indexOf(p);else if(!musique.vu)alb=0;musique.vu=true;const n=alb;aller(n,'instant');alb=n;fiche();pente();
 }
 addEventListener('keydown',e=>{if(document.body.classList.contains('dans-musique')&&e.target.type!=='range'){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();aller(alb+(e.key==='ArrowLeft'?-1:1))}return}
