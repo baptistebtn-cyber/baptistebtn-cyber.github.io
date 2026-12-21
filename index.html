@@ -279,14 +279,26 @@ let vise=0,charge='';
 const placer=async t=>{if(!isFinite(t))return;vise=t;if(son.seekable.length&&son.seekable.end(0)>0){son.currentTime=t;return}
   const u=son.src;if(charge===u)return;charge=u;try{const b=await(await fetch(u)).blob();if(son.src!==u)return;const joue=!son.paused;son.src=URL.createObjectURL(b);await new Promise(r=>son.addEventListener('loadedmetadata',r,{once:true}));son.currentTime=vise;if(joue)son.play().catch(()=>{})}catch{}finally{charge=''}};
 const mmss=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
-const pente=()=>{img=0;const b=flux.children,pas=b[0]?.getBoundingClientRect().width;if(!pas)return;const x=flux.scrollLeft/pas,T=b[0].offsetHeight;
+/* position de défilement où la pochette i est pile au centre */
+const o0=()=>{const c=flux.children[0];if(!c)return 0;const a=c.getBoundingClientRect(),b=flux.getBoundingClientRect();return a.left-b.left+flux.scrollLeft+a.width/2-flux.clientWidth/2};
+const pente=()=>{img=0;const b=flux.children,pas=b[0]?.getBoundingClientRect().width;if(!pas)return;const x=((vise2===null?flux.scrollLeft:xf)-o0())/pas,T=b[0].offsetHeight;
   [...b].forEach((e,i)=>{let k=i-x;if(Math.abs(k)<.02)k=0;const c=Math.max(-1,Math.min(1,k)),a=Math.abs(c),q=e.firstChild;
     q.style.transform=`perspective(${T*2.6}px) translate3d(${c*T*.36}px,0,${-a*T*.42}px) rotateY(${-c*58}deg)`;q.style.setProperty('--voile',Math.min(.75,Math.max(0,Math.abs(k)-.6)*.16));e.style.zIndex=100-Math.round(Math.abs(k)*10)});
   const n=Math.max(0,Math.min(b.length-1,Math.round(x)));if(n!==alb){alb=n;fiche()}};
 flux.addEventListener('scroll',()=>{img||=requestAnimationFrame(pente)},{passive:true});
-new ResizeObserver(()=>{if(flux.children[0]){flux.scrollLeft=alb*flux.children[0].getBoundingClientRect().width;pente()}}).observe(flux);
+new ResizeObserver(()=>{if(flux.children[0]&&vise2===null){flux.scrollLeft=o0()+alb*flux.children[0].getBoundingClientRect().width;pente()}}).observe(flux);
 const doux=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth';
-const aller=(i,b=doux())=>{i=Math.max(0,Math.min(albums.length-1,i));if($('#lecteur').hidden){alb=i;return}flux.scrollTo({left:i*flux.children[0].getBoundingClientRect().width,behavior:b})};
+/* glisse : la position suit la cible avec un léger retard, puis se cale sur une pochette */
+let vise2=null,anim=0,arret=0;const pasF=()=>flux.children[0].getBoundingClientRect().width,maxF=()=>flux.scrollWidth-flux.clientWidth;
+let xf=0,av2=0;
+const glisse=t=>{anim=0;if(vise2===null)return;const dt=Math.min(64,t-(av2||t-16));av2=t;const dx=vise2-xf;
+  if(Math.abs(dx)<.6){xf=vise2;flux.scrollLeft=xf;vise2=null;av2=0;flux.style.scrollSnapType='';pente();return}
+  xf+=dx*(1-Math.exp(-dt/190));flux.scrollLeft=xf;anim=requestAnimationFrame(glisse)};
+const viser=t=>{if(vise2===null){xf=flux.scrollLeft;av2=0}vise2=Math.max(0,Math.min(maxF(),t));flux.style.scrollSnapType='none';if(!anim)anim=requestAnimationFrame(glisse)};
+const caler=()=>{const o=o0(),p=pasF();viser(o+Math.round(((vise2??flux.scrollLeft)-o)/p)*p)};
+flux.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();
+  viser((vise2??flux.scrollLeft)+e.deltaX*(e.deltaMode===1?40:1)*.9);clearTimeout(arret);arret=setTimeout(caler,140)},{passive:false});
+const aller=(i,b=doux())=>{i=Math.max(0,Math.min(albums.length-1,i));if($('#lecteur').hidden){alb=i;return}const t=o0()+i*pasF();if(b==='instant'){cancelAnimationFrame(anim);anim=0;vise2=null;flux.style.scrollSnapType='';flux.scrollLeft=t}else viser(t)};
 const enCours=(a,n)=>choisi&&choisi[0]===a&&choisi[1]===n;
 function fiche(){const a=albums[alb];$('#alb').textContent=d(a.t);$('#alb-s').textContent=d(a.s);$('#etat').textContent=a.a||d(ANNEE).replace(/^./,c=>c.toUpperCase());
   $('#pistes').replaceChildren(...a.sons.map((m,n)=>{const b=el('button',{onclick:()=>enCours(alb,n)&&son.hasAttribute('src')?bascule():lire(alb,n)},el('b',{style:'font-weight:inherit',textContent:d(m.t)}),el('span',{textContent:m.src?m.d||'':d(['Coming soon','À venir'])}));b.setAttribute('aria-current',!!enCours(alb,n));return el('li',{},b)}));
