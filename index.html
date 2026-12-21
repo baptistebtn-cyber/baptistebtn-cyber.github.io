@@ -208,6 +208,9 @@ const projets=[
  {id:"morph-kiss",cat:"Musique",t:"morph kiss",s:"57 Atlantic, EP",a:2025,g:"#e47805",duo:true,
   vues:[{r:1,src:"images/57-atlantic/01",alt:["EP cover: thin black wavy arrows on orange","Pochette de l’EP : fines flèches noires ondulées sur fond orange"]}],
   sons:[{t:"lust",d:"2:47",src:"sons/57-atlantic/01-lust.mp3"},{t:"morph kiss",d:"3:42",src:"sons/57-atlantic/02-morph-kiss.mp3"},{t:"skin.jpeg",d:"3:12",src:"sons/57-atlantic/03-skin-jpeg.mp3"}]},
+ {id:"nightlife-exp-2",cat:"Musique",t:"nightlife exp 2",s:"57 Atlantic & Aurel.Val, single",a:2025,g:"#3d3f4d",duo:true,
+  vues:[{r:1,src:"images/nightlife-exp-2/01",alt:["Single cover: a crowd in a dark club, an arm raised holding a phone","Pochette du single : foule dans un club sombre, un bras levé tenant un téléphone"]}],
+  sons:[{t:"nightlife exp 2",d:"3:30",src:"sons/nightlife-exp-2/01-nightlife-exp-2.mp3"}]},
  {id:"new-song-25",cat:"Musique",t:"new song 25",s:"57 Atlantic, single",a:2025,g:"#7d87a8",duo:true,
   vues:[{r:1,src:"images/new-song-25/01",alt:["Single cover: gold medal on a grey ribbed tank top under a blue striped shirt","Pochette du single : médaille dorée sur un débardeur gris côtelé, sous une chemise rayée bleue"]}],
   sons:[{t:"new song 25",d:"2:30",src:"sons/new-song-25/01-new-song-25.mp3"}]},
@@ -293,7 +296,7 @@ function lire(a,n){const m=albums[a].sons[n];choisi=[a,n];piste=n;if(m.src){son.
 const classe=()=>document.body.classList.toggle('ecoute',!!choisi&&son.hasAttribute('src')&&$('#lecteur').hidden);
 const liste=ouvre=>{$('#mini-l').hidden=!ouvre;$('#mini-o').ariaExpanded=ouvre};
 const morceaux=()=>$('#mini-l').replaceChildren(...albums.flatMap((a,i)=>a.sons.some(m=>m.src)?[el('p',{textContent:d(a.t)}),...a.sons.map((m,n)=>m.src?[m,n]:0).filter(Boolean).map(([m,n])=>{const b=el('button',{onclick:()=>{if(enCours(i,n))son.paused?son.play():son.pause();else{aller(i);lire(i,n)}}},d(m.t),el('span',{textContent:m.d||''}));b.setAttribute('aria-current',!!enCours(i,n));return b})]:[]));
-function mini(){classe();$('#cours').textContent=choisi?d(albums[choisi[0]].sons[choisi[1]].t):'';if(!document.body.classList.contains('ecoute'))liste(false);morceaux();if(!choisi||!son.hasAttribute('src'))return;const a=albums[choisi[0]],m=a.sons[choisi[1]],art=d(a.s).split(',')[0],w=a.vues[0].src;
+function mini(){classe();$('#cours').textContent=choisi?d(albums[choisi[0]].sons[choisi[1]].t):'';if(!document.body.classList.contains('ecoute'))liste(false);morceaux();if(!choisi||!son.hasAttribute('src'))return;const a=albums[choisi[0]],m=a.sons[choisi[1]],art=d(a.s).replace(/, [^,]*$/,''),w=a.vues[0].src;
   $('#mini-t').textContent=d(m.t);$('#mini-a').textContent=art;const im=$('#mini img'),u=w?w+'-p.jpg':'';if(im.getAttribute('src')!==u)im.src=u;
   if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:d(m.t),artist:art,album:d(a.t),artwork:w?[{src:new URL(u,location.href).href,sizes:'1000x1000',type:'image/jpeg'}]:[]});navigator.mediaSession.setActionHandler('nexttrack',()=>saut(1));navigator.mediaSession.setActionHandler('previoustrack',()=>saut(-1))}}
 /* morceau suivant ou précédent, en passant ceux qui n'ont pas encore de fichier */
