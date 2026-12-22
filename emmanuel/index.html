@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* sur baptisteboutin.com, les adresses sont propres (/music, /shells…) */window.CHEMINS=/(^|\.)baptisteboutin\.com$|github\.io$/.test(location.hostname)||/[?&]chemins/.test(location.search);if(CHEMINS)document.write('<base href="/">')</script>
+<title>Baptiste Boutin</title>
+<meta name="description" content="Baptiste Boutin, multidisciplinary designer and art director. Photography, illustration, music and animation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Pensé d'abord pour le téléphone ; la grille de cinq colonnes arrive sur grand écran. */
+:root{color-scheme:light;--fond:#f1f1ef;--encre:#141414;--doux:#6b6b68;--g:16px;--n:1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 16px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.01em;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0;font:inherit;letter-spacing:inherit}ul{list-style:none}
+a,button{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h2,dt,b{font-weight:700}
+.m{color:var(--doux)}
+.grille{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--g)}
+@media(hover:hover){a:hover,button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}}
+:focus-visible{outline:1.5px solid var(--encre);outline-offset:3px}
+img,video,.vide{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+@media(min-width:700px){:root{--n:3}}
+@media(min-width:1000px){:root{--n:5;--g:clamp(14px,1.05vw,20px)}body{font-size:clamp(15px,1.12vw,20px);line-height:1.22}}
+</style>
+</head>
+<body>
+
+<style>
+.entete{display:grid;grid-template-columns:1fr auto;padding:6px var(--g) 28px}
+.entete a,.entete button{display:flex;align-items:center;min-height:44px}
+.liens{display:flex;gap:18px;grid-row:1;grid-column:2}
+.filtres{grid-column:1/-1;margin-top:20px;display:flex;justify-content:space-between;max-width:420px}
+.filtres button{color:var(--doux)}.filtres [aria-pressed=true]{color:var(--encre);font-weight:700}
+@media(min-width:1000px){
+  .entete{grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);padding:var(--g) var(--g) clamp(80px,9vw,170px);align-items:start}
+  .entete a,.entete button{display:block;min-height:0;padding-block:2px}
+  .filtres{grid-column:4;grid-row:1;margin:0;display:block}.liens{grid-column:5;display:block}
+}
+.retour{display:none!important}
+.dans-projet .entete{padding-bottom:0}
+.dans-projet .filtres{display:none}
+.dans-projet .retour{display:flex!important;grid-column:1/-1;color:var(--doux)}
+@media(min-width:1000px){.dans-projet .entete{padding-bottom:var(--g)}.dans-projet .retour{display:block!important;grid-column:4;grid-row:1}.dans-projet .liens{display:flex}}
+</style>
+<header class="entete">
+  <a href="#index" data-r="">Baptiste Boutin</a>
+  <a class="retour" href="#index" data-r="" data-fr="Tous les projets">All projects</a>
+  <div class="filtres" id="filtres" role="group" aria-label="Filter projects"></div>
+  <div class="liens"><a href="#about" data-r="about" data-fr="À propos">About</a><a href="#contact" data-r="contact">Contact</a><button id="langue" lang="fr" aria-label="Passer le site en français">FR</button></div>
+</header>
+
+<style>
+main{padding:0 var(--g) 96px;min-height:70vh}
+/* téléphone : une image par projet, pleine largeur, titre dessous */
+#liste{row-gap:52px}
+#liste a{display:flex;flex-direction:column-reverse;gap:12px}
+@media(hover:hover){#liste a:hover{text-decoration:none}#liste a:hover h2{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}}
+@media(min-width:700px){#liste{column-gap:var(--g);align-items:start}}
+@media(min-width:1000px){
+  main{padding-bottom:clamp(120px,12vw,220px)}
+  /* grand écran : une colonne par projet, le titre collé sous son image */
+  #liste{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(48px,5vw,96px);align-items:start}
+  #liste>li,#liste>li.duo{grid-column:auto;aspect-ratio:auto}
+  #liste a,#liste .duo a{display:flex;flex-direction:column-reverse;gap:12px}
+  .txt{padding-right:8%}
+  /* chaque image garde son format, son titre juste dessous ; les verticales sont plafonnées en hauteur */
+  .boite{flex:none}.boite>*{width:min(100%,calc(min(72vh,640px) * var(--r,1)));height:auto}
+  #liste>.colonne{min-width:0}.pile{display:flex;flex-direction:column;gap:clamp(48px,5vw,96px)}#liste>.colonne{will-change:transform}
+  /* projet sans image dans la grille : elle apparaît au survol */
+  .apercu{flex:1;min-height:0;display:flex;align-items:flex-end;opacity:0}
+  .apercu>*{height:100%;width:auto;max-width:100%;object-fit:cover;object-position:left bottom}
+  #liste a:hover .apercu,#liste a:focus-visible .apercu{opacity:1}
+}
+@media(min-width:1000px) and (hover:none){.apercu{opacity:1}}
+</style>
+<main>
+  <ul class="grille" id="liste"></ul>
+
+<style>
+/* une seule photo à la fois : flèches, ou glissement du doigt */
+#projet .cote{display:grid;gap:.9em;align-content:start;padding-block:6px 14px}
+#scene{height:calc(100svh - 262px - var(--mini));min-height:300px;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(var(--g)*-1)}
+#scene::-webkit-scrollbar{display:none}
+#scene>div{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;container-type:size}
+#scene>div>*{width:min(100cqw,100cqh*var(--r));height:auto}
+.points li::before{content:"– "}
+.sonbt{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;margin-top:4px}
+.sonbt svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+@media(min-width:1000px){.sonbt{grid-column:1;grid-row:1;align-self:end;margin-bottom:64px}}
+#scene video{display:block;height:auto;background:var(--fond)}
+.fleches{display:flex;align-items:center;justify-content:space-between;height:60px}
+.fleches button{display:grid;place-items:center;width:56px;height:56px}
+.fleches button:first-child{margin-left:-14px}.fleches button:last-child{margin-right:-14px}
+.fleches svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.4}
+.fleches span{color:var(--doux);font-variant-numeric:tabular-nums}
+.suite{display:block;padding-block:14px;margin-top:28px;font-weight:700}
+@media(min-width:1000px){
+  #projet:not([hidden]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--g)}
+  #projet .cote{grid-column:1;grid-row:1;padding:0 8% 80px 0}
+  #scene{grid-column:2/-1;grid-row:1;height:calc(100svh - 2*var(--g) - 3.6em - var(--mini));min-height:420px;margin:0}
+  #scene>div{place-items:start}
+  #scene .gauche{cursor:w-resize}#scene .droite{cursor:e-resize}
+  .fleches{grid-column:1;grid-row:1;align-self:end;justify-content:start;gap:6px;height:auto}
+  .fleches button{width:48px;height:48px}.fleches button:first-child{margin-left:-10px}.fleches button:last-child{margin:0;order:1}.fleches span{order:2;margin-left:8px}
+  .fleches svg{width:30px;height:30px}
+  .suite{grid-column:2/-1}
+}
+</style>
+  <article id="projet" hidden></article>
+
+<style>
+/* musique : les pochettes défilent, celle du centre est de face */
+#lecteur{--t:min(60vw,36svh);text-align:center;user-select:none;-webkit-user-select:none}
+#flux{display:flex;margin-inline:calc(var(--g)*-1);padding:calc(var(--t)*.07) calc(50% + var(--g) - var(--t)*.15) calc(var(--t)*.12);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#flux::-webkit-scrollbar{display:none}
+#flux button{flex:0 0 calc(var(--t)*.3);height:var(--t);scroll-snap-align:center;position:relative;outline-offset:-2px;pointer-events:none}
+#flux .pochette{position:absolute;top:0;left:50%;width:var(--t);height:var(--t);margin-left:calc(var(--t)*-.5);will-change:transform;pointer-events:auto;overflow:hidden}
+#flux .pochette>*{width:100%;height:100%;aspect-ratio:1!important;object-fit:cover}
+#flux .pochette::after{content:"";position:absolute;inset:0;background:var(--fond);opacity:var(--voile,0)}
+.info{min-height:3.8em}
+#pistes{max-width:440px;margin:10px auto 0;text-align:left}
+#pistes button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:40px;align-items:center}
+#pistes [aria-current=true]{font-weight:700}#pistes span{color:var(--doux);font-weight:400}
+.barre{max-width:440px;margin:14px auto 0}
+.barre input{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:linear-gradient(var(--encre),var(--encre)) 0 50%/var(--p,0%) 2px no-repeat,linear-gradient(#c9c9c6,#c9c9c6) 0 50%/100% 2px no-repeat;cursor:pointer}
+.barre input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--encre)}
+.barre input::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--encre)}
+.barre input:disabled{cursor:default}.barre input:disabled::-webkit-slider-thumb{opacity:0}.barre input:disabled::-moz-range-thumb{opacity:0}
+.temps #cours{color:var(--encre);padding:0 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.temps{display:flex;justify-content:space-between;color:var(--doux);font-variant-numeric:tabular-nums;font-size:.85em}
+.touches{display:flex;justify-content:center;gap:28px;margin-top:4px}
+.touches button{width:60px;height:60px;display:grid;place-items:center}
+.touches svg{width:30px;height:30px;fill:currentColor}
+@media(min-width:1000px){#lecteur{--t:min(30vw,44svh)}.dans-musique .entete{padding-bottom:0}}
+</style>
+  <article id="lecteur" hidden>
+    <div id="flux"></div>
+    <div class="info" aria-live="polite"><h2 id="alb"></h2><p id="alb-s"></p><p class="m" id="etat"></p></div>
+    <div class="barre"><input type="range" id="avance" min="0" max="1000" value="0" disabled><div class="temps"><span id="t1">0:00</span><span id="cours"></span><span id="t2">0:00</span></div></div>
+    <div class="touches"><button id="av"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 6v18L3 15zM27 6v18L15 15z"/></svg></button><button id="jouer"></button><button id="ap"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 6v18l12-9zM15 6v18l12-9z"/></svg></button></div>
+    <ul id="pistes"></ul>
+  </article>
+
+<style>
+#apropos{--n:1;row-gap:44px}
+#apropos .portrait{margin-inline:calc(var(--g)*-1)}
+#apropos dl{--n:1;row-gap:22px}
+@media(min-width:700px){#apropos dl{--n:3}}
+@media(min-width:1000px){
+  #apropos{--n:5;row-gap:clamp(64px,7vw,130px)}
+  #apropos .portrait{grid-column:1/4;margin:0}
+  #apropos dl{--n:5;grid-column:1/-1}#apropos dl>div{padding-right:10%}
+}
+</style>
+  <article class="grille" id="apropos" hidden>
+    <dl class="grille">
+      <div><dt data-fr="Depuis 2026">Since 2026</dt><dd data-fr="Direction artistique en freelance">Freelance art direction</dd></div>
+      <div><dt data-fr="2025, 2026">2025, 2026</dt><dd data-fr="Cowboys, agence créative">Cowboys, creative agency</dd></div>
+      <div><dt data-fr="Formation">Education</dt><dd data-fr="M1 Direction artistique, IIM">Master’s year 1 in Art Direction, IIM</dd></div>
+      <div><dt data-fr="Avant">Before</dt><dd data-fr="Quatre ans dans l’animation : animation 2D, layout, illustration">Four years in animation: 2D animation, layout, illustration</dd></div>
+      <div id="contact-bloc"><dt>Contact</dt><dd data-fr="E-mail et réseaux à compléter">Email and social links to come</dd></div>
+    </dl>
+  </article>
+</main>
+<footer class="pied"><p>© 2026 Baptiste Boutin</p><p data-fr="Tous droits réservés. Les images, vidéos, musiques et textes de ce site sont protégés par le droit d’auteur. Toute reproduction ou utilisation, même partielle, nécessite une autorisation écrite préalable. Les contributions d’autres auteurs sont créditées et leur appartiennent.">All rights reserved. The images, videos, music and texts on this site are protected by copyright. Any reproduction or use, even partial, requires prior written permission. Contributions by other authors are credited and remain theirs.</p></footer>
+<style>.pied{padding:72px var(--g) calc(var(--g) + var(--mini,0px));color:#8a8a86;font-size:13px;line-height:1.35;max-width:44em}.pied p{margin:0 0 .3em}.dans-projet .pied,.dans-musique .pied{display:none}</style>
+
+<style>
+/* petit lecteur en bas : il suit la visite dès qu'un morceau est lancé */
+body{--mini:0px}body.ecoute{--mini:64px;padding-bottom:var(--mini)}
+#mini{position:fixed;inset:auto 0 0;z-index:200;height:64px;display:flex;align-items:center;gap:4px;padding:0 4px 0 var(--g);background:var(--fond)}
+#mini-p{z-index:1;appearance:none;-webkit-appearance:none;position:absolute;left:0;top:-13px;width:100%;height:28px;margin:0;cursor:pointer;touch-action:none;background:linear-gradient(var(--encre),var(--encre)) 0 50%/var(--p,0%) 2px no-repeat,linear-gradient(#d2d2cf,#d2d2cf) 0 50%/100% 2px no-repeat}
+#mini-p::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--encre)}
+#mini-p::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--encre)}
+/* liste des morceaux, ouverte en touchant la pochette ou le titre */
+#mini-l{position:absolute;left:0;right:0;bottom:100%;max-height:min(60svh,440px);overflow-y:auto;overscroll-behavior:contain;background:var(--fond);padding:22px var(--g) 18px;border-top:2px solid #d2d2cf}
+#mini-l p{font-weight:700;padding:10px 0 4px}#mini-l p:not(:first-child){margin-top:12px}
+#mini-l button{display:flex;justify-content:space-between;width:100%;height:auto;min-height:42px;align-items:center}
+#mini-l [aria-current=true]::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--encre);margin-right:10px}
+#mini-l span{color:var(--doux);margin-left:auto}
+@media(min-width:1000px){#mini-l{right:auto;width:calc(40% + var(--g))}}
+#mini .titre{flex:1;width:auto;display:flex;align-items:center;gap:12px;height:100%;text-decoration:none}@media(hover:hover){#mini .titre:hover{text-decoration:none}}
+#mini img{width:44px;height:44px;flex:none}
+#mini .titre span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}#mini .titre span+span{color:var(--doux)}
+#mini>button:not(.titre){width:42px;height:46px;flex:none;display:grid;place-items:center}
+#mini svg{width:24px;height:24px;fill:currentColor}#mini .x svg{fill:none;stroke:currentColor;stroke-width:1.6}
+#mini time{display:none;color:var(--doux);font-variant-numeric:tabular-nums;margin-right:20px}
+body:not(.ecoute) #mini{display:none}
+@media(min-width:1000px){#mini time{display:block}#mini .titre{flex:0 1 auto;margin-right:auto}#mini{padding-right:var(--g)}}
+</style>
+<aside id="mini"><input type="range" id="mini-p" min="0" max="1000" value="0"><div id="mini-l" hidden></div><button class="titre" id="mini-o" aria-expanded="false" aria-controls="mini-l"><img alt="" width="44" height="44"><div><span id="mini-t"></span><span id="mini-a"></span></div></button><time></time><button id="mini-r"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 6v18L3 15zM27 6v18L15 15z"/></svg></button><button id="mini-j"></button><button id="mini-s"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 6v18l12-9zM15 6v18l12-9z"/></svg></button><button class="x" id="mini-x"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 8l14 14M22 8L8 22"/></svg></button></aside>
+
+
+
+<script>
+{
+/* ─────────────────────────────────────────────────────────────
+   PROJETS. Un projet = un titre et toutes ses images.
+   Les textes s'écrivent en double : ["anglais", "français"]
+   a     : année
+   cat   : Photo, Illustration, Musique ou GIF
+   duo   : true = la première image est visible dans l'index
+   vues  : { r: largeur/hauteur, src: "images/serie/01", alt: ["…","…"] }
+           chaque image existe en deux tailles : 01-p.jpg (1000 px) et 01-g.jpg (2400 px)
+           sans src, un aplat gris tient la place
+   sons  : { t: "Titre", src: "sons/….mp3" }
+   ───────────────────────────────────────────────────────────── */
+const v=r=>({r}),T=["Project title","Titre du projet"];
+const projets=[
+ {id:"shells",cat:"Photo",t:"Shells",a:2025,role:["Art direction and photography","Direction artistique et photographie"],g:"#8f7f73",duo:true,vues:[
+   {r:3/2,src:"images/shells/01",alt:["Sea urchins, starfish, a crab shell and seashells on an oval silver tray","Oursins, étoiles de mer, carapace de crabe et coquillages sur un plat ovale en argent"]},
+   {r:3/2,src:"images/shells/02",alt:["The same shells seen closer on the scratched metal","Les mêmes coquillages vus de plus près sur le métal rayé"]},
+   {r:3213/4016,src:"images/shells/03",alt:["Close-up of a brittle star among shells on the scratched metal","Gros plan sur une ophiure parmi les coquillages, sur le métal rayé"]},
+   {r:2894/3617,src:"images/shells/04",alt:["Brittle star, sea urchins and shells laid out on the silver tray","Ophiure, oursins et coquillages disposés sur le plat en argent"]}]},
+ {id:"sea-legs",cat:"Photo",t:"Sea Legs",a:2026,role:["Art direction and photography","Direction artistique et photographie"],s:["Isle of Skye, Scotland","Île de Skye, Écosse"],g:"#2f6fb0",duo:true,vues:[
+   {r:3000/2000,src:"images/sea-legs/01",alt:["A lamb in profile on the ridge, looking out over the sea","Un agneau de profil sur la crête, tourné vers la mer"]},
+   {r:3000/2000,src:"images/sea-legs/02",alt:["Three lambs on a grassy clifftop above the sea, one lying in the sun","Trois agneaux sur une falaise herbeuse au-dessus de la mer, l’un couché au soleil"]},
+   {r:3000/2000,src:"images/sea-legs/03",alt:["A small cairn of stacked stones on a hilltop facing the sea","Un petit cairn de pierres empilées sur une colline face à la mer"]},
+   {r:3000/2000,src:"images/sea-legs/04",alt:["A lamb walking along the cliff edge, cliffs and sea behind","Un agneau marchant au bord de la falaise, la mer derrière"]},
+   {r:3000/2000,src:"images/sea-legs/05",alt:["A lamb mid-step on the grass, the letter A in white","Un agneau en pleine marche sur l’herbe, la lettre A en blanc"]},
+   {r:3000/2000,src:"images/sea-legs/06",alt:["A lamb in profile on the edge, the letter B in white","Un agneau de profil au bord, la lettre B en blanc"]}]},
+ {id:"cowboys",cat:"GIF",t:"Cowboys Agency",a:2026,s:["Animated loop","Boucle animée"],g:"#efeee8",duo:true,
+  role:["Art direction, direction, 2D animation hand-drawn on paper and sound design","Direction artistique, réalisation, animation 2D dessinée à la main sur papier et sound design"],
+  son:"gifs/cowboys/boucle.wav",
+  vues:[{r:4/5,video:"gifs/cowboys/boucle.mp4",src:"images/cowboys/01",alt:["Coloured-pencil animation: a galloping horse, a horse on a dinner plate, the word Cowboys","Animation aux crayons de couleur : un cheval au galop, un cheval sur une assiette, le mot Cowboys"]},
+   {r:4/5,src:"images/cowboys/04",alt:["Overlapping sheets, each with one frame of the blue horse","Feuilles superposées, chacune avec une image du cheval bleu"]},
+   {r:4/5,src:"images/cowboys/05",alt:["Stacked drawings of the table setting, slightly offset","Dessins de la table dressée empilés, légèrement décalés"]},
+   {r:4/5,src:"images/cowboys/02",alt:["A single galloping horse in blue pencil on cream paper","Un cheval au galop au crayon bleu sur papier crème"]},
+   {r:4/5,src:"images/cowboys/03",alt:["Coloured-pencil drawings of cutlery spread out with Faber-Castell pencils","Dessins de couverts aux crayons de couleur étalés, avec des crayons Faber-Castell"]},
+   {r:4/5,src:"images/cowboys/06",alt:["Animation sheets on a table beside a blue pencil and a cup","Feuilles d'animation sur une table, à côté d'un crayon bleu et d'une tasse"]}]},
+ {id:"breakfast",cat:"Photo",t:"Breakfast",a:2024,role:["Art direction and photography","Direction artistique et photographie"],g:"#e6e8ec",duo:true,vues:[
+   {r:2442/3386,src:"images/breakfast/01",alt:["A steel milk jug and a saucer holding thin, burnt-looking sheets","Un pot à lait en inox et une soucoupe portant de fines feuilles comme brûlées"]},
+   {r:2168/2168,src:"images/breakfast/02",alt:["Close-up of the mottled sheets on the steel saucer","Gros plan sur les feuilles marbrées dans la soucoupe en inox"]}]},
+ {id:"panettone",cat:"Illustration",t:"Panettone",a:2025,s:"Cowboys Agency",role:["Illustration","Illustration"],cred:[["Photography: Thomas Tissandier","Photographie : Thomas Tissandier"]],g:"#eef0ea",duo:true,vues:[
+   {r:1152/1536,src:"images/panettone/01",alt:["A panettone wrapped in the illustrated paper, tied with raffia and a letter","Un panettone emballé dans le papier illustré, noué de raphia, avec une lettre"]},
+   {r:1280/1600,src:"images/panettone/02",alt:["The tracing-paper letter over the illustration","La lettre sur papier calque posée sur l’illustration"]},
+   {r:1280/1707,src:"images/panettone/03",alt:["Letters and tracing paper spread over the illustrated wrapping","Lettres et papier calque étalés sur le papier d’emballage illustré"]},
+   {r:2952/4130,src:"images/panettone/04",alt:["Illustration of pale birch trees in snow with the word Cowboys, printed 50×70","Illustration de bouleaux pâles dans la neige avec le mot Cowboys, impression 50×70"]}]},
+ {id:"emmanuel",cat:"Photo",t:"Emmanuel",g:"#d9a321",vues:[
+   {r:3000/3000,src:"images/emmanuel/01",alt:["Layered close-up of a face, eyes and nose cut into bands, between two yellow strips","Gros plan superposé d’un visage, yeux et nez découpés en bandes, entre deux bandes jaunes"]}]},
+ {id:"nacre",cat:"Photo",t:"Nacre",a:2024,role:["Art direction and photography","Direction artistique et photographie"],g:"#dcdad6",duo:true,
+  vues:[{r:3000/3000,src:"images/nacre/01",alt:["An abalone shell, a mottled shard and an agate slice, framed by blocks of yellow, lilac and rust","Une coquille d’ormeau, un éclat marbré et une tranche d’agate, encadrés d’aplats jaune, lilas et rouille"]}]},
+ {id:"chess",cat:"Photo",t:"Chess",role:["Art direction, photography and stop motion animation","Direction artistique, photographie et animation en stop motion"],cred:[["Character design: Anaëlle Saba","Character design : Anaëlle Saba"],["Crafting and stop motion animation: Simon Cadilhac","Fabrication et animation en stop motion : Simon Cadilhac"]],g:"#d8c3a3",duo:true,vues:[
+   {r:1,video:"gifs/jeu/06.mp4",src:"images/jeu/07",alt:["A game unfolding, filmed from above and from further away","Une partie qui se déroule, filmée d’en haut et de plus loin"]},
+   {r:1,src:"images/jeu/01",alt:["Wooden pieces standing on a green board, softly out of focus","Pions en bois debout sur un plateau vert, dans un léger flou"]},
+   {r:1,src:"images/jeu/02",alt:["The game in its wooden box on the green board","Le jeu rangé dans sa boîte en bois, posée sur le plateau vert"]},
+   {r:1,video:"gifs/jeu/02.mp4",src:"images/jeu/03",alt:["Overhead view of the box of pieces on the board","Vue de la boîte de pions posée sur le plateau"]},
+   {r:1,src:"images/jeu/04",alt:["The box half-covered by its green printed sleeve","La boîte à moitié couverte par son fourreau vert imprimé"]},
+   {r:1,src:"images/jeu/05",alt:["Close-up of brown and beige pieces with painted eyes","Gros plan sur des pions bruns et beiges aux yeux peints"]},
+   {r:1,video:"gifs/jeu/05.mp4",src:"images/jeu/06",alt:["Pieces laid out in a winding line on kraft paper","Pions alignés en une ligne sinueuse sur papier kraft"]},
+   {r:1,src:"images/jeu/08",alt:["A game in progress on the green squares","Une partie en cours sur les cases vertes"]},
+   {r:1,src:"images/jeu/09",alt:["Pieces standing in rows with a shallow depth of field","Pions debout en rangs, faible profondeur de champ"]},
+   {r:1,src:"images/jeu/10",alt:["Very close, blurred view of beige pieces","Vue très rapprochée et floue de pions beiges"]},
+   {r:1,src:"images/jeu/11",alt:["A pair-shaped beige piece among the others","Un pion beige en forme de duo parmi les autres"]},
+   {r:1,src:"images/jeu/12",alt:["A brown piece lying among standing beige pieces","Un pion brun couché parmi des pions beiges debout"]},
+   {r:1,src:"images/jeu/13",alt:["Close-up of a beige piece’s painted face","Gros plan sur le visage peint d’un pion beige"]},
+   {r:1,src:"images/jeu/14",alt:["The board mid-game, with the box and sleeve nearby","Le plateau en cours de partie, avec la boîte et le fourreau à côté"]}]},
+ {id:"stargazing",cat:"Illustration",t:"Stargazing",a:2026,s:["Colored pencil on paper","Crayons de couleur sur papier"],g:"#f6f3ea",duo:true,vues:[
+   {r:5000/2946,src:"images/stargazing/01",alt:["A woman in a mustard blouse leans back in a chrome armchair, gazing upward in a blue-shaded room","Une femme en chemisier moutarde, renversée dans un fauteuil chromé, regarde vers le haut dans une pièce aux ombres bleues"]},
+   {r:4000/5000,src:"images/stargazing/02",alt:["A blue eye framed in a rectangle of orange skin, coloured pencil","Un œil bleu cadré dans un rectangle de peau orange, aux crayons de couleur"]}]},
+ {id:"day-at-the-office",cat:"Photo",t:"Day at the office",s:["Video and photography","Vidéo et photographie"],g:"#c9c6c0",duo:true,
+  co:["Co-directed with Edgar Desmichelle","Coréalisé avec Edgar Desmichelle"],
+  role:["Photos by Edgar Desmichelle and Baptiste Boutin","Photos d’Edgar Desmichelle et Baptiste Boutin"],
+  cred:[["Music: Boards of Canada, Turquoise Hexagon Sun","Musique : Boards of Canada, Turquoise Hexagon Sun"]],
+  son:"gifs/imprimante/boucle.wav",
+  vues:[{r:9/16,video:"gifs/imprimante/boucle.mp4",src:"images/imprimante/01",alt:["Printed photographs appearing one after another in a printer tray","Des photographies imprimées qui apparaissent l’une après l’autre dans le bac d’une imprimante"]}]},
+ {id:"cartier",cat:"Photo",t:"Cartier Crash",s:["Self-initiated campaign","Campagne autoproduite"],role:["Art direction and photography","Direction artistique et photographie"],g:"#e9eaee",duo:true,vues:[
+   {r:2448/3392,src:"images/cartier/01",alt:["Close-up of a Cartier Crash watch with its melted case and black leather strap","Gros plan sur une montre Cartier Crash, boîtier fondu et bracelet en cuir noir"]},
+   {r:1156/1604,src:"images/cartier/02",alt:["The distorted Roman numerals of the Crash dial, seen up close","Les chiffres romains déformés du cadran Crash, vus de très près"]},
+   {r:1156/1604,src:"images/cartier/03",alt:["The watch on its strap, softly out of focus on a white background","La montre sur son bracelet, dans un léger flou sur fond blanc"]}]},
+ {id:"exhibition",cat:"Photo",t:"Exhibition",a:2024,role:["Street photography","Photographie de rue"],g:"#9a9a98",duo:true,vues:[
+   {r:3000/2249,src:"images/exhibition/01",alt:["A man seated on the mirror, reflected upside down with the dome","Un homme assis sur le miroir, reflété à l’envers avec la coupole"]},
+   {r:3000/1999,src:"images/exhibition/02",alt:["Visitors standing on the mirror floor, looking at their phones","Des visiteurs debout sur le sol miroir, les yeux sur leur téléphone"]},
+   {r:3000/2000,src:"images/exhibition/03",alt:["Visitors reflected upside down in a mirrored floor under a concrete rotunda","Des visiteurs reflétés à l’envers dans un sol miroir sous une rotonde en béton"]},
+   {r:3000/2000,src:"images/exhibition/04",alt:["A man lying on the mirror floor, phone in hand, his reflection beneath him","Un homme allongé sur le sol miroir, téléphone en main, son reflet sous lui"]},
+   {r:3000/2250,src:"images/exhibition/05",alt:["A man in a striped blue shirt looking down at his phone against concrete","Un homme en chemise rayée bleue regardant son téléphone devant le béton"]},
+   {r:3000/2001,src:"images/exhibition/06",alt:["Two people photographing the ceiling against a dotted concrete wall","Deux personnes photographiant le plafond devant un mur de béton"]},
+   {r:3000/2000,src:"images/exhibition/07",alt:["A couple lying by the concrete wall, a patch of light above them","Un couple allongé contre le mur de béton, une tache de lumière au-dessus"]},
+   {r:3000/2000,src:"images/exhibition/08",alt:["Silhouettes in a dim exhibition room around an architectural model","Silhouettes dans une salle sombre autour d’une maquette d’architecture"]},
+   {r:3000/2000,src:"images/exhibition/09",alt:["Reflections of visitors and windows in a glass partition","Reflets de visiteurs et de fenêtres dans une paroi de verre"]},
+   {r:3000/2000,src:"images/exhibition/10",alt:["The crowded mirror floor seen from above","Le sol miroir plein de monde vu d’en haut"]},
+   {r:3000/2000,src:"images/exhibition/11",alt:["A child hugging a woman from behind, both reflected in the mirror","Un enfant serrant une femme dans son dos, tous deux reflétés dans le miroir"]},
+   {r:3000/2000,src:"images/exhibition/12",alt:["Visitors crouching and lying on the mirror floor of the rotunda","Des visiteurs accroupis et allongés sur le sol miroir de la rotonde"]}]},
+ {id:"vanitas",cat:"Illustration",t:"Vanitas",a:2023,g:"#efe3a8",duo:true,vues:[
+   {r:2576/1822,src:"images/vanitas/01",alt:["A face in profile beside a grinning skull and a wasp, drawn in pencil on yellow","Un visage de profil près d’un crâne grimaçant et d’une guêpe, dessinés au crayon sur fond jaune"]},
+   {r:1,src:"images/vanitas/02",alt:["A pale bust beside a winged skeleton with pink ears, among moths, in blue pencil","Un buste pâle à côté d’un squelette ailé aux oreilles roses, parmi des papillons de nuit, au crayon bleu"]}]},
+ {id:"runner",cat:"GIF",t:"Runner",a:2023,s:["Mixed media animation","Animation en techniques mixtes"],g:"#1c2350",duo:true,
+  role:["2D animation hand-drawn on paper and sound design","Animation 2D dessinée à la main sur papier et sound design"],
+  co:["Co-directed with Renaud de Saint Albin","Coréalisé avec Renaud de Saint Albin"],
+  cred:[["3D animation and compositing: Renaud de Saint Albin","Animation 3D et compositing : Renaud de Saint Albin"]],
+  son:"gifs/exp/boucle.wav",
+  vues:[{r:16/9,video:"gifs/exp/boucle.mp4",src:"images/exp/01",alt:["A hand-drawn man sings in front of 3D palm trees and glowing shapes at night","Un homme dessiné à la main chante devant des palmiers et des formes lumineuses en 3D, la nuit"]}]},
+ {id:"bare-bones",cat:"Photo",t:"Bare Bones",a:2026,role:["Art direction and photography","Direction artistique et photographie"],s:["Isle of Skye, Scotland","Île de Skye, Écosse"],g:"#6f6a60",duo:true,vues:[
+   {r:3994/4994,src:"images/bare-bones/01",alt:["A tall grey stump against mountains and sky","Une haute souche grise devant les montagnes et le ciel"]},
+   {r:3994/3994,src:"images/bare-bones/02",alt:["A large mossy boulder at the foot of a green mountain","Un gros rocher moussu au pied d’une montagne verte"]},
+   {r:3330/4994,src:"images/bare-bones/03",alt:["A slender tree among rocks and moss in a mountain valley","Un arbre élancé parmi les rochers et la mousse dans une vallée"]},
+   {r:3330/4994,src:"images/bare-bones/04",alt:["Bleached driftwood-like trunk seen from above, its grain twisting","Un tronc blanchi vu d’en haut, aux veines tordues"]},
+   {r:3994/2660,src:"images/bare-bones/05",alt:["A weathered tree stump with moss on its top","Une souche usée par le temps, de la mousse sur le dessus"]},
+   {r:3994/4994,src:"images/bare-bones/06",alt:["The splintered end of a fallen trunk in the grass","L’extrémité éclatée d’un tronc tombé dans l’herbe"]},
+   {r:3994/2664,src:"images/bare-bones/07",alt:["Pale dead branches spread over brown moorland","Des branches mortes pâles étalées sur la lande brune"]},
+   {r:3994/4994,src:"images/bare-bones/08",alt:["A dark mountain peak above the moor under a blue sky","Un sommet sombre au-dessus de la lande, sous un ciel bleu"]}]},
+ {id:"among-others",cat:"Illustration",t:"Among Others",a:2024,s:["Colored pencil on paper","Crayons de couleur sur papier"],g:"#f0e6d8",duo:true,vues:[
+   {r:4252/3071,src:"images/among-others/01",alt:["A dense crowd seen from behind in bright coloured-pencil blocks","Une foule dense vue de dos en aplats vifs aux crayons de couleur"]},
+   {r:1,src:"images/among-others/02",alt:["Five faceless figures in profile walking over green grass, drawn in coloured pencil","Cinq silhouettes sans visage de profil marchant sur l’herbe verte, aux crayons de couleur"]}]},
+ {id:"sunny-day",cat:"Photo",t:"Sunny day + cigarettes",a:2023,s:["Shot on Canon AE-1","Photographié au Canon AE-1"],role:["Art direction and photography","Direction artistique et photographie"],cred:[["Selected for the Leica 100 years exhibition at the Palais de Tokyo","Sélectionnée pour l’exposition des 100 ans de Leica au Palais de Tokyo"]],g:"#cbbca6",duo:true,vues:[
+   {r:1956/2405,src:"images/sunny-day/01",alt:["Two cream lounge chairs on a sunlit terrace, an ashtray full of cigarette butts on the tiles","Deux fauteuils crème sur une terrasse au soleil, un cendrier plein de mégots sur le carrelage"]},
+   {r:1794/2220,src:"images/sunny-day/02",alt:["A cream lounge chair in profile on stone paving, a garden behind the glass","Un fauteuil crème de profil sur un dallage en pierre, un jardin derrière la vitre"]}]},
+ {id:"shells-2",cat:"Photo",t:"Shells 2",role:["Art direction and photography","Direction artistique et photographie"],g:"#8a8578",duo:true,vues:[
+   {r:3050/4574,src:"images/shells-2/01",alt:["Two crab shells and a brittle star laid out on grey stone","Deux carapaces de crabe et une ophiure disposées sur une pierre grise"]},
+   {r:3050/4574,src:"images/shells-2/02",alt:["Two sea snail shells, one dark and one open, casting long shadows","Deux coquilles d’escargot de mer, l’une sombre, l’autre ouverte, aux longues ombres"]},
+   {r:4000/5000,src:"images/shells-2/03",alt:["Close-up of the mother-of-pearl inside an abalone shell on brown paper","Gros plan sur la nacre à l’intérieur d’un ormeau, sur papier brun"]},
+   {r:4000/5000,src:"images/shells-2/04",alt:["Two open turban shells side by side in hard light","Deux coquilles de turbo ouvertes côte à côte, en lumière dure"]},
+   {r:4000/5000,src:"images/shells-2/05",alt:["An abalone shell seen from above on brown paper","Un ormeau vu d’en haut sur papier brun"]}]},
+ {id:"night-out",cat:"Photo",t:"Night out",a:2018,role:["Photography","Photographie"],g:"#e9e4d2",vues:[
+   {r:4288/2848,src:"images/night-out/01",alt:["People leaning on a white railing, seen from above, in front of a wall of glass and grilles","Des gens accoudés à une rambarde blanche, vus d’en haut, devant une façade de verre et de grilles"]},
+   {r:4288/2848,src:"images/night-out/02",alt:["Two blurred women climbing a white staircase, people seated in the hall behind them","Deux femmes floues montant un escalier blanc, des gens assis dans le hall derrière elles"]},
+   {r:4288/2848,src:"images/night-out/03",alt:["Curved concrete balconies against a lit ceiling of lines, in the dark","Des balcons de béton courbes devant un plafond lumineux strié, dans l’obscurité"]}]},
+ {id:"faces",cat:"Photo",t:"Faces",role:["Art direction and photography","Direction artistique et photographie"],g:"#2c3128",duo:true,vues:[
+   {r:3151/3927,src:"images/faces/01",alt:["Portrait of a young man in a wet olive jacket among birch trees at dusk","Portrait d’un jeune homme en veste olive mouillée parmi les bouleaux, au crépuscule"]},
+   {r:3240/4724,src:"images/faces/02",alt:["Close-up of his face, eyes turned to the side, against the trees","Gros plan sur son visage, le regard de côté, devant les arbres"]}]},
+ {id:"cash-machine",cat:"Musique",t:"cash machine",s:"57 Atlantic, single",a:2026,g:"#b9ae98",duo:true,
+  vues:[{r:1,src:"images/cash-machine/01",alt:["Single cover: a torn hole in a cream wall above grey paving, in hard sunlight","Pochette du single : trou déchiré dans une paroi crème au-dessus de dalles grises, en plein soleil"]}],
+  sons:[{t:"cash machine",d:"3:45",src:"sons/cash-machine/01-cash-machine.mp3"}]},
+ {id:"morph-kiss",cat:"Musique",t:"morph kiss",s:"57 Atlantic, EP",a:2025,g:"#e47805",duo:true,
+  vues:[{r:1,src:"images/57-atlantic/01",alt:["EP cover: thin black wavy arrows on orange","Pochette de l’EP : fines flèches noires ondulées sur fond orange"]}],
+  sons:[{t:"lust",d:"2:47",src:"sons/57-atlantic/01-lust.mp3"},{t:"morph kiss",d:"3:42",src:"sons/57-atlantic/02-morph-kiss.mp3"},{t:"skin.jpeg",d:"3:12",src:"sons/57-atlantic/03-skin-jpeg.mp3"}]},
+ {id:"nightlife-exp-2",cat:"Musique",t:"nightlife exp 2",s:"57 Atlantic & Aurel.Val, single",a:2025,g:"#3d3f4d",duo:true,
+  vues:[{r:1,src:"images/nightlife-exp-2/01",alt:["Single cover: a crowd in a dark club, an arm raised holding a phone","Pochette du single : foule dans un club sombre, un bras levé tenant un téléphone"]}],
+  sons:[{t:"nightlife exp 2",d:"3:30",src:"sons/nightlife-exp-2/01-nightlife-exp-2.mp3"}]},
+ {id:"new-song-25",cat:"Musique",t:"new song 25",s:"57 Atlantic, single",a:2025,g:"#7d87a8",duo:true,
+  vues:[{r:1,src:"images/new-song-25/01",alt:["Single cover: gold medal on a grey ribbed tank top under a blue striped shirt","Pochette du single : médaille dorée sur un débardeur gris côtelé, sous une chemise rayée bleue"]}],
+  sons:[{t:"new song 25",d:"2:30",src:"sons/new-song-25/01-new-song-25.mp3"}]},
+{id:"athletics",cat:"Musique",t:"Athletics",s:["57 Atlantic, album","57 Atlantic, album"],a:2023,g:"#2a2440",duo:true,
+  vues:[{r:1,src:"images/athletics/01",alt:["Album cover: pink chrysanthemums and apples in the dark beside bands of blue","Pochette de l’album : chrysanthèmes roses et pommes dans l’ombre, à côté de bandes bleues"]}],
+  sons:[{t:"2019 Partying",d:"3:50",src:"sons/athletics/01-2019-partying.mp3"},{t:"Arch",d:"3:56",src:"sons/athletics/02-arch.mp3"},{t:"Garden Music",d:"3:42",src:"sons/athletics/03-garden-music.mp3"},{t:"In Light",d:"3:09",src:"sons/athletics/04-in-light.mp3"},{t:"Welcome To The House Of Athletics",d:"2:41",src:"sons/athletics/05-welcome-to-the-house-of-athletics.mp3"},{t:"Dancing Bees",d:"3:37",src:"sons/athletics/06-dancing-bees.mp3"},{t:"Trojan Horse",d:"3:28",src:"sons/athletics/07-trojan-horse.mp3"},{t:"Interlude",d:"0:26",src:"sons/athletics/08-interlude.mp3"},{t:"Tall Girls",d:"3:00",src:"sons/athletics/09-tall-girls.mp3"},{t:"No Soft Crisis",d:"6:32",src:"sons/athletics/10-no-soft-crisis.mp3"}]},
+ {id:"intro",cat:"Musique",t:"Intro",s:"57 Atlantic, single",a:2021,g:"#4a6ef0",duo:true,
+  vues:[{r:1,src:"images/intro/01",alt:["Single cover: an angular golden structure against bands of red and blue","Pochette du single : une structure dorée anguleuse sur des bandes rouges et bleues"]}],
+  sons:[{t:"Intro",d:"3:44",src:"sons/intro/01-intro.mp3"}]},
+ {id:"fake-flowers",cat:"Photo",t:"Fake Flowers",a:2023,role:["Art direction and photography","Direction artistique et photographie"],g:"#4a5070",duo:true,
+  vues:[{r:3/2,src:"images/fake-flowers/01",alt:["A dense mass of artificial flowers in blues, purples and pinks","Un amas dense de fleurs artificielles bleues, violettes et roses"]}]}
+];
+const ANNEE=["year","année"];
+
+let lang='en';try{if(localStorage.getItem('langue')==='fr')lang='fr'}catch{}
+const d=x=>Array.isArray(x)?x[lang==='fr'?1:0]:x;
+const $=s=>document.querySelector(s),el=(n,p={},...k)=>{const e=Object.assign(document.createElement(n),p);e.append(...k);return e};
+const teinte=(g,i)=>`color-mix(in srgb,${g},${i%2?'#fff':'#000'} ${[0,14,9,22,5,17,12,26][i%8]}%)`;
+const visuel=(p,i,taille)=>{const w=p.vues[i],e=w.video?boucle(w):w.src?el('img',{sizes:taille||'(min-width:1000px) 40vw, 100vw',srcset:`${w.src}-p.jpg 1000w, ${w.src}-g.jpg 2400w`,src:w.src+'-p.jpg',alt:d(w.alt||''),decoding:'async'}):el('div',{className:'vide'});e.style.aspectRatio=w.r;e.style.setProperty('--r',w.r);e.style.background=teinte(p.g,i);if(w.r<1)e.classList.add('haut');return e};
+/* les phrases de rôle et de crédits finissent par un point */
+const point=t=>/[.!?…]$/.test(t)?t:t+'.';
+const legende=(p,an=1)=>el('div',{className:'txt'},el('h2',{textContent:d(p.t)}),...(p.s?[el('p',{textContent:d(p.s)})]:[]),el('p',{className:'m',textContent:d(NOMS[p.cat])+(!an?'':p.a?`, ${p.a}`:p.id.startsWith('projet-')?`, ${d(ANNEE)}`:'')}));
+
+/* boucles vidéo : muettes, en lecture seulement quand on les voit */
+const vueVideo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
+const boucle=w=>{const v=el('video',{muted:true,defaultMuted:true,loop:true,playsInline:true,preload:'metadata',poster:w.src?w.src+'-p.jpg':'',src:w.video,disablePictureInPicture:true});
+  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-label',d(w.alt||''));vueVideo.observe(v);return v};
+/* filtres */
+const NOMS={Tout:["All","Tout"],Photo:["Photography","Photographie"],Illustration:"Illustration",Musique:["Music","Musique"],GIF:["2D animation","Animation 2D"]};
+const cats=["Tout","Photo","Illustration","Musique","GIF"].filter(c=>c==="Tout"||projets.some(p=>p.cat===c)); /* une rubrique apparaît dès qu'elle a un projet */let filtre="Tout";
+/* adresses : baptisteboutin.com, /photography, /illustration, /music, /2d-animation, /about, /contact, /<projet> */
+const RUB={Tout:'',Photo:'photography',Illustration:'illustration',Musique:'music',GIF:'2d-animation'};
+const lien=r=>CHEMINS?'/'+r:'#'+(r||'index');
+const adresse=()=>{if(CHEMINS&&location.hash.length>1)return location.hash.slice(1)==='index'?'':location.hash.slice(1);let r=CHEMINS?decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').replace(/\/?index\.html$/,''):location.hash.slice(1);return r==='index'?'':r};
+const aller_=r=>{if(adresse()===r){afficher();return}if(CHEMINS){history.pushState(null,'',lien(r));route()}else location.hash=r||'index'};
+cats.forEach(c=>$('#filtres').append(el('button',{value:c,onclick(){aller_(RUB[c])}})));
+
+/* index : léger parallaxe sur grand écran, chaque colonne défile à sa propre vitesse */
+const vitesses=[0,0.07,0.035],calme=matchMedia('(prefers-reduced-motion: reduce)'),large=matchMedia('(min-width:1000px)');
+let attente=0;const pos_=[0,0,0];
+/* les colonnes partent alignées en haut, puis la 2e et la 3e remontent un peu plus vite ; elles rattrapent le défilement avec un léger retard */
+function parallaxe(){attente=0;const piles=[...document.querySelectorAll('#liste>.colonne')],actif=large.matches&&!calme.matches&&!$('#liste').hidden;let encore=false;
+  piles.forEach((c,k)=>{const cible=actif?-scrollY*(vitesses[k]||0):0;pos_[k]+=(cible-pos_[k])*.14;if(Math.abs(cible-pos_[k])<.3)pos_[k]=cible;else encore=true;
+    const ty=Math.round(pos_[k]*10)/10;c.style.transform=ty?`translateY(${ty}px)`:''});
+  if(encore)relancer()}
+const relancer=()=>{if(!attente)attente=requestAnimationFrame(parallaxe)};
+addEventListener('scroll',relancer,{passive:true});addEventListener('resize',relancer);
+large.addEventListener('change',()=>{if(!$('#liste').hidden)index()});
+/* index */
+function index(){
+  /* sur « All », les sorties musicales sont regroupées en une seule vignette qui mène au lecteur */
+  let liste=projets.filter(p=>!p.lecteur&&(filtre==="Tout"||p.cat===filtre));
+  if(filtre==="Tout"){const mus=liste.filter(p=>p.cat==="Musique");if(mus.length){const i=liste.indexOf(mus[0]),c=mus.find(p=>p.id==="new-song-25")||mus[0];
+    liste=liste.filter(p=>p.cat!=="Musique");liste.splice(i,0,{id:"music",cat:"Musique",t:"57 Atlantic",g:c.g,duo:true,vues:[c.vues[0]]})}}
+  clearInterval(index.defile);
+  const items=liste.map(p=>{
+    const im=visuel(p,0,'(min-width:1000px) 33vw, 100vw');
+    /* vignette musique : les pochettes défilent vite, comme un gif ; elles sont toutes chargées avant de démarrer */
+    if(p.id==='music'&&im.tagName==='IMG'&&!calme.matches){const srcs=projets.filter(q=>q.cat==='Musique').map(a=>a.vues[0].src+'-p.jpg');let k=Math.max(0,srcs.indexOf(p.vues[0].src+'-p.jpg'));
+      im.removeAttribute('srcset');im.removeAttribute('sizes');im.src=srcs[k];im.style.objectFit='cover';
+      Promise.all(srcs.map(u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})})).then(()=>{clearInterval(index.defile);index.defile=setInterval(()=>{if($('#liste').hidden||!im.isConnected)return;k=(k+1)%srcs.length;im.src=srcs[k]},320)})}
+    /* grille : la petite image s'affiche d'un coup, la grande ne la remplace qu'une fois entièrement décodée (pas d'image à moitié chargée) */
+    else if(im.tagName==='IMG'&&im.srcset){const g=im.srcset.match(/(\S+) 2400w/)[1];im.removeAttribute('srcset');im.removeAttribute('sizes');
+      if(!im.complete){im.style.opacity=0;const p0=im.src,n=new Image();n.src=p0;n.decode().catch(()=>{}).then(()=>{im.style.opacity=''})}
+      const besoin=()=>(im.clientWidth||innerWidth/(large.matches?3:1))*devicePixelRatio>1050;
+      if(besoin()){const h=new Image();h.src=g;h.decode().then(()=>{if(im.isConnected)im.src=g}).catch(()=>{})}}
+    const a=el('a',{href:lien(p.id)},legende(p,0),el('div',{className:p.duo?'boite':'apercu'},im)),li=el('li',{className:p.duo?'duo':''},a);
+    return li});
+  /* grand écran : trois colonnes indépendantes ; chaque projet va dans la colonne la moins haute, sans trou sous les images horizontales */
+  if(large.matches){const piles=[0,1,2].map(()=>el('ul',{className:'pile'})),h=[0,0,0];
+    items.forEach((li,i)=>{const r=liste[i].vues[0].r||1,k=h.indexOf(Math.min(...h));piles[k].append(li);h[k]+=Math.min(1/r,1.35)+.3});
+    $('#liste').replaceChildren(...piles.map(u=>el('li',{className:'colonne'},u)))}
+  else $('#liste').replaceChildren(...items);
+  montrer('#liste');requestAnimationFrame(parallaxe);
+}
+/* page projet : une photo à la fois */
+let total=0;
+const pos=()=>{const c=$('#scene');return c?Math.round(c.scrollLeft/c.clientWidth):0};
+const voir=i=>{const c=$('#scene');c.scrollTo({left:((i+total)%total)*c.clientWidth})};
+const trait=x=>`<svg viewBox="0 0 28 28" aria-hidden="true"><path d="${x}"/></svg>`;
+function projet(p,debut=0){
+  total=p.vues.length;const liste=projets.filter(q=>q.cat!=='Musique'),suivant=liste[(liste.indexOf(p)+1)%liste.length];
+  const compte=el('span',{ariaLive:'polite'}),scene=el('div',{id:'scene',tabIndex:-1},...p.vues.map((w,i)=>{const e=visuel(p,i,'(min-width:1000px) 80vw, 100vw');e.classList.remove('haut');e.style.setProperty('--r',w.r);
+    /* toutes les images de la série se chargent dès l'ouverture ; la petite version s'affiche tout de suite en attendant la grande */
+    if(e.tagName==='IMG'){e.style.background=`${teinte(p.g,i)} url(${w.src}-p.jpg) center/100% 100% no-repeat`;if(i<2)e.fetchPriority='high'}return el('div',{},e)}));
+  const maj=()=>{compte.textContent=`${pos()+1} / ${total}`;const sb=$('#sonbt');if(sb)sb.hidden=pos()>0&&!gifSon.actif};
+  scene.addEventListener('scroll',maj,{passive:true});
+  const cote=e=>e.clientX<innerWidth*.6?-1:1,souris=matchMedia('(hover:hover)');
+  if(total>1){scene.onmousemove=e=>scene.className=cote(e)<0?'gauche':'droite';scene.onclick=e=>{if(souris.matches)voir(pos()+cote(e))}}
+  const bouton=(n,x,t)=>el('button',{innerHTML:trait(x),ariaLabel:d(t),onclick:()=>voir(pos()+n)});
+  $('#projet').replaceChildren(
+    el('div',{className:'cote'},legende(p),...(p.co?[el('p',{className:'role',textContent:point(d(p.co))})]:[]),...(p.role?[el('p',{className:'role',textContent:point(d(p.role))})]:[]),...(p.cred||[]).map(c=>el('p',{className:'role',textContent:point(d(c))})),...(p.txt||p.id.startsWith('projet-')?[el('p',{textContent:d(p.txt||['A few lines about the project, your role and the people you made it with.','Quelques lignes sur le projet, ton rôle et les personnes avec qui tu l’as fait.'])})]:[])),
+    scene,
+    ...(total>1?[el('div',{className:'fleches'},bouton(-1,'M26 14H3M12 5l-9 9 9 9',['Previous photo','Photo précédente']),compte,bouton(1,'M2 14h23M16 5l9 9-9 9',['Next photo','Photo suivante']))]:[]),
+    ...(p.son?[el('button',{className:'sonbt',id:'sonbt',ariaPressed:'false',onclick:()=>gifSon.actif?gifSon.couper():gifSon.activer(p)})]:[]),
+    el('a',{className:'suite',href:lien(suivant.id),textContent:d(['Next project','Projet suivant'])}));
+  montrer('#projet');gifSon.etiquette();if(debut)voir(debut);maj();
+}
+const montrer=s=>{if(s!=='#projet')gifSon?.couper();document.body.classList.toggle('dans-projet',s==='#projet');document.body.classList.toggle('dans-musique',s==='#lecteur');['#liste','#projet','#lecteur','#apropos'].forEach(k=>$(k).hidden=k!==s);[...$('#filtres').children].forEach(b=>b.setAttribute('aria-pressed',(s==='#liste'||s==='#lecteur')&&b.value===filtre))};
+let haut=0,ici='index';
+const route=()=>{const r=adresse(),c=Object.keys(RUB).find(k=>RUB[k]===r&&k!=='Musique');if(c!==undefined)filtre=c;const h=c!==undefined?'index':r;
+  if(CHEMINS){const propre=lien(r);if(location.pathname!==propre||location.hash)history.replaceState(null,'',propre)}
+  {const b=$('.retour');b.dataset.r=filtre==='Musique'?'':RUB[filtre];b.href=lien(b.dataset.r)}
+  if(ici==='index'&&h!=='index')haut=scrollY;
+  const retour=h==='index'&&ici!=='index';ici=h;
+  afficher();
+    scrollTo(0,retour?haut:0);if(h==='contact')$('#contact-bloc').scrollIntoView({block:'center'})};
+const afficher=(garde=0)=>{page(garde);mini();boutons()};
+const page=(garde)=>{const p=projets.find(p=>p.id===ici);if(ici==='music'||p?.cat==='Musique'){filtre='Musique';musique(p);return}if(filtre==='Musique')filtre='Tout';if(p)projet(p,garde);else if(ici==='about'||ici==='contact')montrer('#apropos');else index()};
+/* langue : anglais par défaut, bouton FR / EN */
+const traduire=()=>{gifSon?.etiquette?.();document.documentElement.lang=lang;document.querySelectorAll('[data-fr]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=e.dataset[lang]});[...$('#filtres').children].forEach(b=>b.textContent=d(NOMS[b.value]));
+  $('#filtres').setAttribute('aria-label',d(['Filter projects','Filtrer les projets']));
+  const b=$('#langue');b.textContent=lang==='fr'?'EN':'FR';b.lang=lang==='fr'?'en':'fr';b.setAttribute('aria-label',lang==='fr'?'Switch the site to English':'Passer le site en français')};
+$('#langue').onclick=()=>{const y=scrollY,i=pos();lang=lang==='fr'?'en':'fr';try{localStorage.setItem('langue',lang)}catch{}traduire();afficher(i);scrollTo(0,y)};
+addEventListener('hashchange',route);addEventListener('popstate',route);
+/* liens internes : sur le vrai site, on change l'adresse sans recharger la page */
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const r=a.dataset.r??(CHEMINS&&a.getAttribute('href')?.startsWith('/')?a.getAttribute('href').slice(1):null);if(r==null)return;e.preventDefault();aller_(r)});history.scrollRestoration='manual';
+
+/* page musique */
+const albums=projets.filter(p=>p.cat==='Musique'),flux=$('#flux'),son=new Audio();let alb=0,piste=0,choisi=null,img=0;
+/* dès que la page est prête, on précharge les petites pochettes pour que la page Music s'affiche sans attente */
+(window.requestIdleCallback||(f=>setTimeout(f,800)))(()=>albums.forEach(a=>{const i=new Image();i.src=a.vues[0].src+'-p.jpg'}));
+/* aller à un moment du morceau ; si l'hébergeur ne permet pas d'avancer, on charge le fichier en entier */
+let vise=0,charge='';
+const placer=async t=>{if(!isFinite(t))return;vise=t;if(son.seekable.length&&son.seekable.end(0)>0){son.currentTime=t;return}
+  const u=son.src;if(charge===u)return;charge=u;try{const b=await(await fetch(u)).blob();if(son.src!==u)return;const joue=!son.paused;son.src=URL.createObjectURL(b);await new Promise(r=>son.addEventListener('loadedmetadata',r,{once:true}));son.currentTime=vise;if(joue)son.play().catch(()=>{})}catch{}finally{charge=''}};
+const mmss=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+/* position de défilement où la pochette i est pile au centre */
+const o0=()=>{const c=flux.children[0];if(!c)return 0;const a=c.getBoundingClientRect(),b=flux.getBoundingClientRect();return a.left-b.left+flux.scrollLeft+a.width/2-flux.clientWidth/2};
+const pente=()=>{img=0;const b=flux.children,pas=b[0]?.getBoundingClientRect().width;if(!pas)return;const xv=flux.scrollLeft,off=0,x=(xv-o0())/pas;window.__x=xv;const T=b[0].offsetHeight;
+  [...b].forEach((e,i)=>{let k=i-x;if(Math.abs(k)<.02)k=0;const c=Math.max(-1,Math.min(1,k)),a=Math.abs(c),q=e.firstChild;
+    q.style.transform=`translateX(${off}px) perspective(${T*2.6}px) translate3d(${c*T*.36}px,0,${-a*T*.42}px) rotateY(${-c*58}deg)`;q.style.setProperty('--voile',Math.min(.75,Math.max(0,Math.abs(k)-.6)*.16));e.style.zIndex=100-Math.round(Math.abs(k)*10)});
+  const n=Math.max(0,Math.min(b.length-1,Math.round(x)));if(n!==alb){alb=n;fiche()}};
+flux.addEventListener('scroll',pente,{passive:true});
+new ResizeObserver(()=>{if(flux.children[0]){flux.scrollLeft=o0()+alb*flux.children[0].getBoundingClientRect().width;pente()}}).observe(flux);
+const doux=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth';
+let vise2=null;const pasF=()=>flux.children[0].getBoundingClientRect().width;
+/* défilement natif : inertie et calage gérés par le système */
+const aller=(i,b=doux())=>{i=Math.max(0,Math.min(albums.length-1,i));if($('#lecteur').hidden){alb=i;return}flux.scrollTo({left:Math.round(o0()+i*pasF()),behavior:b})};
+const enCours=(a,n)=>choisi&&choisi[0]===a&&choisi[1]===n;
+function fiche(){const a=albums[alb];$('#alb').textContent=d(a.t);$('#alb-s').textContent=d(a.s);$('#etat').textContent=a.a||d(ANNEE).replace(/^./,c=>c.toUpperCase());
+  $('#pistes').replaceChildren(...a.sons.map((m,n)=>{const b=el('button',{onclick:()=>enCours(alb,n)&&son.hasAttribute('src')?bascule():lire(alb,n)},el('b',{style:'font-weight:inherit',textContent:d(m.t)}),el('span',{textContent:m.src?m.d||'':d(['Coming soon','À venir'])}));b.setAttribute('aria-current',!!enCours(alb,n));return el('li',{},b)}));
+  [...flux.children].forEach((e,i)=>e.setAttribute('aria-current',i===alb));boutons()}
+const boutons=()=>{const on=!son.paused;$('#jouer').innerHTML=`<svg viewBox="0 0 30 30" aria-hidden="true"><path d="${on?'M7 5h6v20H7zM17 5h6v20h-6z':'M7 4v22l18-11z'}"/></svg>`;$('#jouer').ariaLabel=$('#mini-j').ariaLabel=on?d(['Pause','Pause']):d(['Play','Lecture']);$('#mini-j').innerHTML=$('#jouer').innerHTML;$('#mini-r').ariaLabel=d(['Previous track','Morceau précédent']);$('#mini-p').ariaLabel=d(['Position in track','Position dans le morceau']);$('#mini-o').title=d(['Show tracks','Afficher les morceaux']);$('#mini-s').ariaLabel=d(['Next track','Morceau suivant']);$('#mini-x').ariaLabel=d(['Stop and close the player','Arrêter et fermer le lecteur']);$('#mini').ariaLabel=d(['Now playing','En cours de lecture']);$('#av').ariaLabel=d(['Previous track','Morceau précédent']);$('#ap').ariaLabel=d(['Next track','Morceau suivant']);$('#avance').ariaLabel=d(['Position in track','Position dans le morceau'])};
+function lire(a,n){const m=albums[a].sons[n];choisi=[a,n];piste=n;if(m.src){son.src=m.src;son.play().catch(()=>{})}else{son.pause();son.removeAttribute('src')}$('#avance').disabled=!m.src;fiche();mini()}
+const classe=()=>document.body.classList.toggle('ecoute',!!choisi&&son.hasAttribute('src')&&$('#lecteur').hidden);
+const liste=ouvre=>{$('#mini-l').hidden=!ouvre;$('#mini-o').ariaExpanded=ouvre};
+const morceaux=()=>$('#mini-l').replaceChildren(...albums.flatMap((a,i)=>a.sons.some(m=>m.src)?[el('p',{textContent:d(a.t)}),...a.sons.map((m,n)=>m.src?[m,n]:0).filter(Boolean).map(([m,n])=>{const b=el('button',{onclick:()=>{if(enCours(i,n))son.paused?son.play():son.pause();else{aller(i);lire(i,n)}}},d(m.t),el('span',{textContent:m.d||''}));b.setAttribute('aria-current',!!enCours(i,n));return b})]:[]));
+function mini(){classe();$('#cours').textContent=choisi?d(albums[choisi[0]].sons[choisi[1]].t):'';if(!document.body.classList.contains('ecoute'))liste(false);morceaux();if(!choisi||!son.hasAttribute('src'))return;const a=albums[choisi[0]],m=a.sons[choisi[1]],art=d(a.s).replace(/, [^,]*$/,''),w=a.vues[0].src;
+  $('#mini-t').textContent=d(m.t);$('#mini-a').textContent=art;const im=$('#mini img'),u=w?w+'-p.jpg':'';if(im.getAttribute('src')!==u)im.src=u;
+  if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:d(m.t),artist:art,album:d(a.t),artwork:w?[{src:new URL(u,location.href).href,sizes:'1000x1000',type:'image/jpeg'}]:[]});navigator.mediaSession.setActionHandler('nexttrack',()=>saut(1));navigator.mediaSession.setActionHandler('previoustrack',()=>saut(-1))}}
+/* morceau suivant ou précédent, en passant ceux qui n'ont pas encore de fichier */
+const tousSons=albums.flatMap((a,i)=>a.sons.map((m,n)=>m.src?[i,n]:null).filter(Boolean));
+const saut=n=>{if(!tousSons.length)return;let k=choisi?tousSons.findIndex(t=>t[0]===choisi[0]&&t[1]===choisi[1]):-1;k=k<0?0:(k+n+tousSons.length)%tousSons.length;aller(tousSons[k][0]);lire(...tousSons[k])};
+$('#av').onclick=()=>saut(-1);$('#ap').onclick=()=>saut(1);
+/* le bouton commande toujours le morceau en cours, même si on regarde une autre pochette */
+const bascule=()=>{if(choisi&&son.hasAttribute('src'))son.paused?son.play().catch(()=>{}):son.pause();else lire(alb,0)};
+$('#jouer').onclick=bascule;
+['play','pause'].forEach(t=>son.addEventListener(t,boutons));son.addEventListener('play',()=>gifSon.couper());
+/* son des boucles : lu à part, à l'échantillon près, et la vidéo se cale dessus en douceur (jamais de saut) */
+const gifSon={actif:false,ctx:null,buf:{},src:null,t0:0,suivi:0,
+  icone(on){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>${on?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9l5 6M21 9l-5 6"/>'}</svg>`},
+  etiquette(){const b=$('#sonbt');if(!b)return;b.textContent=d(this.actif?['Sound off','Couper le son']:['Sound on','Activer le son']);b.ariaPressed=this.actif},
+  /* iPhone : le Web Audio est coupé par le bouton silencieux ; on passe la session en « lecture » et on joue une piste muette en parallèle */
+  muet:null,
+  debloquer(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+    if(!this.muet){const n=800,b=new ArrayBuffer(44+n*2),w=new DataView(b),t=(o,x)=>[...x].forEach((c,i)=>w.setUint8(o+i,c.charCodeAt(0)));
+      t(0,'RIFF');w.setUint32(4,36+n*2,true);t(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,8000,true);w.setUint32(28,16000,true);w.setUint16(32,2,true);w.setUint16(34,16,true);t(36,'data');w.setUint32(40,n*2,true);
+      this.muet=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));this.muet.loop=true;this.muet.setAttribute('playsinline','')}
+    this.muet.play().catch(()=>{})},
+  async activer(p){const v=$('#scene video');if(!v)return;son.pause();this.actif=true;this.etiquette();
+    try{this.debloquer();this.ctx??=new(window.AudioContext||webkitAudioContext)();this.ctx.resume();await this.ctx.resume();
+      this.buf[p.son]??=await this.ctx.decodeAudioData(await(await fetch(p.son)).arrayBuffer());if(!this.actif)return;
+      const b=this.buf[p.son],s=this.ctx.createBufferSource();s.buffer=b;s.loop=true;s.connect(this.ctx.destination);
+      const D=b.duration,off=(v.currentTime||0)%D;s.start(0,off);this.src=s;this.t0=this.ctx.currentTime-off;v.play().catch(()=>{});
+      clearInterval(this.suivi);this.suivi=setInterval(()=>{const V=v.duration||D,a=((this.ctx.currentTime-this.t0)%D)*V/D;let e=v.currentTime-a;if(e>V/2)e-=V;if(e<-V/2)e+=V;
+        if(Math.abs(e)>.5){v.currentTime=a;v.playbackRate=1}else v.playbackRate=Math.max(.96,Math.min(1.04,D/V*(1-e*.8)))},200)}
+    catch(e){console.error(e);this.couper()}},
+  couper(){if(!this.actif)return;this.actif=false;clearInterval(this.suivi);try{this.src?.stop()}catch{}this.src=null;this.muet?.pause();const v=$('#scene video');if(v)v.playbackRate=1;this.etiquette()}};son.addEventListener('ended',()=>saut(1));
+son.addEventListener('timeupdate',()=>{const r=son.currentTime/son.duration||0;$('#avance').value=r*1000;$('#avance').style.setProperty('--p',r*100+'%');$('#t1').textContent=mmss(son.currentTime);$('#t2').textContent=mmss(son.duration);$('#mini').style.setProperty('--p',r*100+'%');$('#mini-p').value=r*1000;$('#mini time').textContent=mmss(son.currentTime)+' / '+mmss(son.duration)});
+$('#mini-j').onclick=()=>son.paused?son.play():son.pause();$('#mini-s').onclick=()=>saut(1);
+/* retour : au début du morceau, ou au précédent si on vient de commencer */
+$('#mini-r').onclick=()=>{if(son.currentTime>3)placer(0);else saut(-1)};
+$('#mini-p').oninput=e=>{placer(e.target.value/1000*son.duration)};
+$('#mini-o').onclick=()=>liste($('#mini-l').hidden);
+document.addEventListener('click',e=>{if(!$('#mini-l').hidden&&!e.composedPath().includes($('#mini')))liste(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mini-l').hidden){e.stopImmediatePropagation();liste(false);$('#mini-o').focus()}},true);
+$('#mini-x').onclick=()=>{son.pause();son.removeAttribute('src');son.load();choisi=null;$('#avance').disabled=true;$('#avance').value=0;$('#avance').style.setProperty('--p','0%');$('#t1').textContent=$('#t2').textContent='0:00';fiche();mini()};
+$('#avance').oninput=e=>{placer(e.target.value/1000*son.duration)};
+function musique(p){
+  flux.replaceChildren(...albums.map((a,i)=>{const im=visuel(a,0,'(min-width:1000px) 30vw, 64vw');
+    /* pochettes : une seule image de 1000 px, nette sur tous les écrans à cette taille, qui s'affiche d'un coup */
+    if(im.tagName==='IMG'){im.removeAttribute('srcset');im.removeAttribute('sizes');im.src=a.vues[0].src+'-p.jpg';im.fetchPriority='high';im.decoding='sync'}
+    const b=el('button',{onclick:()=>aller(i)},el('span',{className:'pochette'},im));b.setAttribute('aria-label',`${d(a.t)}, ${i+1} / ${albums.length}`);return b}));
+  montrer('#lecteur');if(p)alb=albums.indexOf(p);else if(!musique.vu)alb=Math.floor(albums.length/2);musique.vu=true;const n=alb;aller(n,'instant');alb=n;fiche();pente();
+}
+addEventListener('keydown',e=>{if(document.body.classList.contains('dans-musique')&&e.target.type!=='range'){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();aller(alb+(e.key==='ArrowLeft'?-1:1))}return}
+  if(!document.body.classList.contains('dans-projet')||e.target.type==='range')return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();voir(pos()+(e.key==='ArrowLeft'?-1:1))}
+  if(e.key==='Escape')aller_(RUB[filtre]&&filtre!=='Musique'?RUB[filtre]:'')});
+traduire();if(!CHEMINS&&location.hash.length<2)history.replaceState(null,'','#index');document.querySelectorAll('a[data-r]').forEach(a=>a.href=lien(a.dataset.r));route();
+}
+</script>
+</body>
+</html>
