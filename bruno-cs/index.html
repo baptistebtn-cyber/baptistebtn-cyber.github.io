@@ -12,7 +12,7 @@
 <meta property="og:title" content="Bruno CS | Baptiste Boutin">
 <meta property="og:description" content="Bruno CS, illustration, 2025. Bruno Agency. By Baptiste Boutin.">
 <meta property="og:url" content="https://baptisteboutin.com/bruno-cs/">
-<meta property="og:image" content="https://baptisteboutin.com/images/bruno/01-g.jpg">
+<meta property="og:image" content="https://baptisteboutin.com/images/bruno/02-g.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://baptisteboutin.com/#baptiste","name":"Baptiste Boutin","url":"https://baptisteboutin.com/","jobTitle":"Art director and multidisciplinary designer","knowsAbout":["Art direction","Photography","Illustration","2D animation","Music"],"sameAs":[]},{"@type":"WebSite","@id":"https://baptisteboutin.com/#site","name":"Baptiste Boutin","url":"https://baptisteboutin.com/","author":{"@id":"https://baptisteboutin.com/#baptiste"},"inLanguage":["en","fr"]}]}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -93,6 +93,8 @@ main{padding:0 var(--g) 96px;min-height:70vh}
 #scene{height:calc(100svh - 262px - var(--mini));min-height:300px;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(var(--g)*-1)}
 #scene::-webkit-scrollbar{display:none}
 #scene>div{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;container-type:size}
+/* un pixel rogné sur les bords de chaque vue : la vue voisine ne dépasse jamais d'une ligne */
+#scene>div{clip-path:inset(0 1px)}
 #scene>div>*{width:min(100cqw,100cqh*var(--r));height:auto}
 .points li::before{content:"– "}
 .sonbt{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;margin-top:4px}
@@ -365,9 +367,9 @@ const projets=[
  {id:"fake-flowers",cat:"Photo",t:"Fake Flowers",a:2023,role:["Art direction and photography","Direction artistique et photographie"],g:"#4a5070",duo:true,
   vues:[{r:3/2,src:"images/fake-flowers/01",alt:["A dense mass of artificial flowers in blues, purples and pinks","Un amas dense de fleurs artificielles bleues, violettes et roses"]}]},
  {id:"bruno-cs",cat:"Illustration",t:"Bruno CS",a:2025,s:["Bruno Agency","Bruno Agency"],g:"#f7cf6e",duo:true,
-  role:["Illustration and AI video","Illustration et vidéo IA"],vues:[
-   {r:4000/3000,src:"images/bruno/01",alt:["A thin grey greyhound standing in grass among pink and black flowers, on a yellow background","Un lévrier gris et maigre debout dans l’herbe parmi des fleurs roses et noires, sur fond jaune"]},
-   {r:1280/768,video:"gifs/bruno/boucle.mp4",src:"images/bruno/02",alt:["A greyhound’s head in translucent green glass, turning slowly","Une tête de lévrier en verre vert translucide qui tourne lentement"]}]}
+  role:["Illustration and AI-based video","Illustration et vidéo à base d’IA"],vues:[
+   {r:1280/768,video:"gifs/bruno/boucle.mp4",src:"images/bruno/02",alt:["A greyhound’s head in translucent green glass, turning slowly","Une tête de lévrier en verre vert translucide qui tourne lentement"]},
+   {r:4000/3000,src:"images/bruno/01",alt:["A thin grey greyhound standing in grass among pink and black flowers, on a yellow background","Un lévrier gris et maigre debout dans l’herbe parmi des fleurs roses et noires, sur fond jaune"]}]}
 ];
 const ANNEE=["year","année"];
 
