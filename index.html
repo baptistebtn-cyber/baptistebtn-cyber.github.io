@@ -203,18 +203,18 @@ body:not(.ecoute) #mini{display:none}
    ───────────────────────────────────────────────────────────── */
 const v=r=>({r}),T=["Project title","Titre du projet"];
 const projets=[
- {id:"shells",cat:"Photo",t:"Shells",a:2025,g:"#8f7f73",duo:true,vues:[
+ {id:"shells",cat:"Photo",t:"Shells",a:2025,role:["Art direction and photography","Direction artistique et photographie"],g:"#8f7f73",duo:true,vues:[
    {r:3/2,src:"images/shells/01",alt:["Sea urchins, starfish, a crab shell and seashells on an oval silver tray","Oursins, étoiles de mer, carapace de crabe et coquillages sur un plat ovale en argent"]},
    {r:3/2,src:"images/shells/02",alt:["The same shells seen closer on the scratched metal","Les mêmes coquillages vus de plus près sur le métal rayé"]},
    {r:4/5,src:"images/shells/03",alt:["Mother-of-pearl inside of an abalone shell on brown paper","Intérieur nacré d’un ormeau sur papier brun"]}]},
- {id:"sea-legs",cat:"Photo",t:"Sea Legs",a:2026,s:["Isle of Skye, Scotland","Île de Skye, Écosse"],g:"#2f6fb0",duo:true,vues:[
+ {id:"sea-legs",cat:"Photo",t:"Sea Legs",a:2026,role:["Art direction and photography","Direction artistique et photographie"],s:["Isle of Skye, Scotland","Île de Skye, Écosse"],g:"#2f6fb0",duo:true,vues:[
    {r:3000/2000,src:"images/sea-legs/01",alt:["Three lambs on a grassy clifftop above the sea, one lying in the sun","Trois agneaux sur une falaise herbeuse au-dessus de la mer, l’un couché au soleil"]},
    {r:3000/2000,src:"images/sea-legs/02",alt:["A small cairn of stacked stones on a hilltop facing the sea","Un petit cairn de pierres empilées sur une colline face à la mer"]},
    {r:3000/2000,src:"images/sea-legs/03",alt:["A lamb walking along the cliff edge, cliffs and sea behind","Un agneau marchant au bord de la falaise, la mer derrière"]},
    {r:3000/2000,src:"images/sea-legs/04",alt:["A lamb in profile on the ridge, looking out over the sea","Un agneau de profil sur la crête, tourné vers la mer"]},
    {r:3000/2000,src:"images/sea-legs/05",alt:["A lamb mid-step on the grass, the letter A in white","Un agneau en pleine marche sur l’herbe, la lettre A en blanc"]},
    {r:3000/2000,src:"images/sea-legs/06",alt:["A lamb in profile on the edge, the letter B in white","Un agneau de profil au bord, la lettre B en blanc"]}]},
- {id:"bare-bones",cat:"Photo",t:"Bare Bones",a:2026,s:["Isle of Skye, Scotland","Île de Skye, Écosse"],g:"#6f6a60",duo:true,vues:[
+ {id:"bare-bones",cat:"Photo",t:"Bare Bones",a:2026,role:["Art direction and photography","Direction artistique et photographie"],s:["Isle of Skye, Scotland","Île de Skye, Écosse"],g:"#6f6a60",duo:true,vues:[
    {r:3994/4994,src:"images/bare-bones/01",alt:["A tall grey stump against mountains and sky","Une haute souche grise devant les montagnes et le ciel"]},
    {r:3994/3994,src:"images/bare-bones/02",alt:["A large mossy boulder at the foot of a green mountain","Un gros rocher moussu au pied d’une montagne verte"]},
    {r:3330/4994,src:"images/bare-bones/03",alt:["A slender tree among rocks and moss in a mountain valley","Un arbre élancé parmi les rochers et la mousse dans une vallée"]},
@@ -223,6 +223,9 @@ const projets=[
    {r:3994/4994,src:"images/bare-bones/06",alt:["The splintered end of a fallen trunk in the grass","L’extrémité éclatée d’un tronc tombé dans l’herbe"]},
    {r:3994/2664,src:"images/bare-bones/07",alt:["Pale dead branches spread over brown moorland","Des branches mortes pâles étalées sur la lande brune"]},
    {r:3994/4994,src:"images/bare-bones/08",alt:["A dark mountain peak above the moor under a blue sky","Un sommet sombre au-dessus de la lande, sous un ciel bleu"]}]},
+ {id:"breakfast",cat:"Photo",t:"Breakfast",a:2024,role:["Art direction and photography","Direction artistique et photographie"],g:"#e6e8ec",duo:true,vues:[
+   {r:2442/3386,src:"images/breakfast/01",alt:["A steel milk jug and a saucer holding thin, burnt-looking sheets","Un pot à lait en inox et une soucoupe portant de fines feuilles comme brûlées"]},
+   {r:2168/2168,src:"images/breakfast/02",alt:["Close-up of the mottled sheets on the steel saucer","Gros plan sur les feuilles marbrées dans la soucoupe en inox"]}]},
  {id:"chess",cat:"Photo",t:"Chess",role:["Art direction, photography and stop motion animation","Direction artistique, photographie et animation en stop motion"],cred:[["Character design: Anaëlle Saba","Character design : Anaëlle Saba"],["Crafting and stop motion animation: Simon Cadilhac","Fabrication et animation en stop motion : Simon Cadilhac"]],g:"#d8c3a3",duo:true,vues:[
    {r:1,video:"gifs/jeu/06.mp4",src:"images/jeu/07",alt:["A game unfolding, filmed from above and from further away","Une partie qui se déroule, filmée d’en haut et de plus loin"]},
    {r:1,src:"images/jeu/01",alt:["Wooden pieces standing on a green board, softly out of focus","Pions en bois debout sur un plateau vert, dans un léger flou"]},
