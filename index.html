@@ -393,7 +393,7 @@ const boucle=w=>{const v=el('video',{muted:true,defaultMuted:true,loop:true,play
   v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-label',d(w.alt||''));vueVideo.observe(v);return v};
 /* filtres */
 const NOMS={Tout:["All","Tout"],Photo:["Photography","Photographie"],Illustration:"Illustration",Musique:["Music","Musique"],GIF:["2D animation","Animation 2D"]};
-const cats=["Tout","Photo","Illustration","Musique","GIF"].filter(c=>c==="Tout"||projets.some(p=>p.cat===c)); /* une rubrique apparaît dès qu'elle a un projet */let filtre="Tout";
+const cats=["Tout","Photo","Illustration","GIF","Musique"].filter(c=>c==="Tout"||projets.some(p=>p.cat===c)); /* une rubrique apparaît dès qu'elle a un projet */let filtre="Tout";
 /* adresses : baptisteboutin.com, /photography, /illustration, /music, /2d-animation, /about, /contact, /<projet> */
 const RUB={Tout:'',Photo:'photography',Illustration:'illustration',Musique:'music',GIF:'2d-animation'};
 const lien=r=>CHEMINS?'/'+r:'#'+(r||'index');
