@@ -373,7 +373,7 @@ function index(){
   /* sur « All », les sorties musicales sont regroupées en une seule vignette qui mène au lecteur */
   let liste=projets.filter(p=>!p.lecteur&&(filtre==="Tout"||p.cat===filtre));
   if(filtre==="Tout"){const mus=liste.filter(p=>p.cat==="Musique");if(mus.length){const i=liste.indexOf(mus[0]),c=mus.find(p=>p.id==="new-song-25")||mus[0];
-    liste=liste.filter(p=>p.cat!=="Musique");liste.splice(i,0,{id:"music",cat:"Musique",t:"57 Atlantic",s:["EP and singles","EP et singles"],g:c.g,duo:true,vues:[c.vues[0]]})}}
+    liste=liste.filter(p=>p.cat!=="Musique");liste.splice(i,0,{id:"music",cat:"Musique",t:"57 Atlantic",g:c.g,duo:true,vues:[c.vues[0]]})}}
   clearInterval(index.defile);
   const items=liste.map(p=>{
     const im=visuel(p,0,'(min-width:1000px) 33vw, 100vw');
