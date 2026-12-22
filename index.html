@@ -403,7 +403,7 @@ $('#mini-x').onclick=()=>{son.pause();son.removeAttribute('src');son.load();choi
 $('#avance').oninput=e=>{placer(e.target.value/1000*son.duration)};
 function musique(p){
   flux.replaceChildren(...albums.map((a,i)=>{const b=el('button',{onclick:()=>aller(i)},el('span',{className:'pochette'},visuel(a,0,'(min-width:1000px) 30vw, 64vw')));b.setAttribute('aria-label',`${d(a.t)}, ${i+1} / ${albums.length}`);return b}));
-  montrer('#lecteur');if(p)alb=albums.indexOf(p);else if(!musique.vu)alb=0;musique.vu=true;const n=alb;aller(n,'instant');alb=n;fiche();pente();
+  montrer('#lecteur');if(p)alb=albums.indexOf(p);else if(!musique.vu)alb=Math.floor(albums.length/2);musique.vu=true;const n=alb;aller(n,'instant');alb=n;fiche();pente();
 }
 addEventListener('keydown',e=>{if(document.body.classList.contains('dans-musique')&&e.target.type!=='range'){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();aller(alb+(e.key==='ArrowLeft'?-1:1))}return}
   if(!document.body.classList.contains('dans-projet')||e.target.type==='range')return;
