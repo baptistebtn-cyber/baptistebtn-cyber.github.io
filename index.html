@@ -207,7 +207,7 @@ const projets=[
    {r:3/2,src:"images/shells/01",alt:["Sea urchins, starfish, a crab shell and seashells on an oval silver tray","Oursins, étoiles de mer, carapace de crabe et coquillages sur un plat ovale en argent"]},
    {r:3/2,src:"images/shells/02",alt:["The same shells seen closer on the scratched metal","Les mêmes coquillages vus de plus près sur le métal rayé"]},
    {r:4/5,src:"images/shells/03",alt:["Mother-of-pearl inside of an abalone shell on brown paper","Intérieur nacré d’un ormeau sur papier brun"]}]},
- {id:"cowboys",cat:"GIF",t:"Cowboys Agency",s:["Animated loop","Boucle animée"],g:"#efeee8",duo:true,
+ {id:"cowboys",cat:"GIF",t:"Cowboys Agency",a:2026,s:["Animated loop","Boucle animée"],g:"#efeee8",duo:true,
   role:["Art direction, direction, 2D animation hand-drawn on paper and sound design","Direction artistique, réalisation, animation 2D dessinée à la main sur papier et sound design"],
   son:"gifs/cowboys/boucle.wav",
   vues:[{r:4/5,video:"gifs/cowboys/boucle.mp4",src:"images/cowboys/01",alt:["Coloured-pencil animation: a galloping horse, a horse on a dinner plate, the word Cowboys","Animation aux crayons de couleur : un cheval au galop, un cheval sur une assiette, le mot Cowboys"]},
@@ -236,7 +236,7 @@ const d=x=>Array.isArray(x)?x[lang==='fr'?1:0]:x;
 const $=s=>document.querySelector(s),el=(n,p={},...k)=>{const e=Object.assign(document.createElement(n),p);e.append(...k);return e};
 const teinte=(g,i)=>`color-mix(in srgb,${g},${i%2?'#fff':'#000'} ${[0,14,9,22,5,17,12,26][i%8]}%)`;
 const visuel=(p,i,taille)=>{const w=p.vues[i],e=w.video?boucle(w):w.src?el('img',{sizes:taille||'(min-width:1000px) 40vw, 100vw',srcset:`${w.src}-p.jpg 1000w, ${w.src}-g.jpg 2400w`,src:w.src+'-p.jpg',alt:d(w.alt||''),decoding:'async'}):el('div',{className:'vide'});e.style.aspectRatio=w.r;e.style.background=teinte(p.g,i);if(w.r<1)e.classList.add('haut');return e};
-const legende=p=>el('div',{className:'txt'},el('h2',{textContent:d(p.t)}),...(p.s?[el('p',{textContent:d(p.s)})]:[]),el('p',{className:'m',textContent:d(NOMS[p.cat])+(p.a?`, ${p.a}`:p.id.startsWith('projet-')?`, ${d(ANNEE)}`:'')}));
+const legende=(p,an=1)=>el('div',{className:'txt'},el('h2',{textContent:d(p.t)}),...(p.s?[el('p',{textContent:d(p.s)})]:[]),el('p',{className:'m',textContent:d(NOMS[p.cat])+(!an?'':p.a?`, ${p.a}`:p.id.startsWith('projet-')?`, ${d(ANNEE)}`:'')}));
 
 /* boucles vidéo : muettes, en lecture seulement quand on les voit */
 const vueVideo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
@@ -250,7 +250,7 @@ cats.forEach(c=>$('#filtres').append(el('button',{value:c,onclick(){filtre=c;con
 /* index */
 function index(){
   $('#liste').replaceChildren(...projets.filter(p=>!p.lecteur&&(filtre==="Tout"||p.cat===filtre)).map(p=>{
-    const im=visuel(p,0,'(min-width:1000px) 20vw, 100vw'),a=el('a',{href:'#'+p.id},legende(p),el('div',{className:p.duo?'boite':'apercu'},im)),li=el('li',{className:p.duo?'duo':''},a);
+    const im=visuel(p,0,'(min-width:1000px) 20vw, 100vw'),a=el('a',{href:'#'+p.id},legende(p,0),el('div',{className:p.duo?'boite':'apercu'},im)),li=el('li',{className:p.duo?'duo':''},a);
     return li}));
   montrer('#liste');
 }
