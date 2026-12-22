@@ -208,7 +208,7 @@ const projets=[
    {r:3/2,src:"images/shells/02",alt:["The same shells seen closer on the scratched metal","Les mêmes coquillages vus de plus près sur le métal rayé"]},
    {r:4/5,src:"images/shells/03",alt:["Mother-of-pearl inside of an abalone shell on brown paper","Intérieur nacré d’un ormeau sur papier brun"]}]},
  {id:"cowboys",cat:"GIF",t:"Cowboys",s:["Animated loop","Boucle animée"],g:"#efeee8",duo:true,
-  points:[["Hand-drawn animation, entirely on paper","Animation dessinée à la main, entièrement sur papier"],["Sound design","Sound design"]],
+  role:["Animation, hand-drawn on paper, and sound design","Animation, dessinée à la main sur papier, et sound design"],
   son:"gifs/cowboys/boucle.wav",
   vues:[{r:4/5,video:"gifs/cowboys/boucle.mp4",src:"images/cowboys/01",alt:["Coloured-pencil animation: a galloping horse, a horse on a dinner plate, the word Cowboys","Animation aux crayons de couleur : un cheval au galop, un cheval sur une assiette, le mot Cowboys"]}]},
  {id:"cash-machine",cat:"Musique",t:"cash machine",s:"57 Atlantic, single",a:2026,g:"#b9ae98",duo:true,
@@ -263,7 +263,7 @@ function projet(p,debut=0){
   if(total>1){scene.onmousemove=e=>scene.className=cote(e)<0?'gauche':'droite';scene.onclick=e=>{if(souris.matches)voir(pos()+cote(e))}}
   const bouton=(n,x,t)=>el('button',{innerHTML:trait(x),ariaLabel:d(t),onclick:()=>voir(pos()+n)});
   $('#projet').replaceChildren(
-    el('div',{className:'cote'},legende(p),...(p.points?[el('ul',{className:'points'},...p.points.map(x=>el('li',{textContent:d(x)})))]:[]),...(p.txt||p.id.startsWith('projet-')?[el('p',{textContent:d(p.txt||['A few lines about the project, your role and the people you made it with.','Quelques lignes sur le projet, ton rôle et les personnes avec qui tu l’as fait.'])})]:[])),
+    el('div',{className:'cote'},legende(p),...(p.role?[el('p',{className:'role'},el('b',{textContent:d(['My role','Mon rôle'])}),el('br'),d(p.role))]:[]),...(p.txt||p.id.startsWith('projet-')?[el('p',{textContent:d(p.txt||['A few lines about the project, your role and the people you made it with.','Quelques lignes sur le projet, ton rôle et les personnes avec qui tu l’as fait.'])})]:[])),
     scene,
     ...(total>1?[el('div',{className:'fleches'},bouton(-1,'M26 14H3M12 5l-9 9 9 9',['Previous photo','Photo précédente']),compte,bouton(1,'M2 14h23M16 5l9 9-9 9',['Next photo','Photo suivante']))]:[]),
     ...(p.son?[el('button',{className:'sonbt',id:'sonbt',ariaPressed:'false',onclick:()=>gifSon.actif?gifSon.couper():gifSon.activer(p)})]:[]),
