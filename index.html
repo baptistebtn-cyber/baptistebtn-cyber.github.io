@@ -326,7 +326,7 @@ $('#jouer').onclick=bascule;
 /* son des boucles : lu à part, à l'échantillon près, et la vidéo se cale dessus en douceur (jamais de saut) */
 const gifSon={actif:false,ctx:null,buf:{},src:null,t0:0,suivi:0,
   icone(on){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>${on?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9l5 6M21 9l-5 6"/>'}</svg>`},
-  etiquette(){const b=$('#sonbt');if(!b)return;b.innerHTML=this.icone(this.actif)+d(this.actif?['Sound off','Couper le son']:['Sound on','Activer le son']);b.ariaPressed=this.actif},
+  etiquette(){const b=$('#sonbt');if(!b)return;b.textContent=d(this.actif?['Sound off','Couper le son']:['Sound on','Activer le son']);b.ariaPressed=this.actif},
   async activer(p){const v=$('#scene video');if(!v)return;son.pause();this.actif=true;this.etiquette();
     try{this.ctx??=new(window.AudioContext||webkitAudioContext)();await this.ctx.resume();
       this.buf[p.son]??=await this.ctx.decodeAudioData(await(await fetch(p.son)).arrayBuffer());if(!this.actif)return;
