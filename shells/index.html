@@ -387,6 +387,11 @@ function index(){
     if(p.id==='music'&&im.tagName==='IMG'&&!calme.matches){const srcs=projets.filter(q=>q.cat==='Musique').map(a=>a.vues[0].src+'-p.jpg');let k=Math.max(0,srcs.indexOf(p.vues[0].src+'-p.jpg'));
       im.removeAttribute('srcset');im.removeAttribute('sizes');im.src=srcs[k];im.style.objectFit='cover';
       Promise.all(srcs.map(u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})})).then(()=>{clearInterval(index.defile);index.defile=setInterval(()=>{if($('#liste').hidden||!im.isConnected)return;k=(k+1)%srcs.length;im.src=srcs[k]},320)})}
+    /* grille : la petite image s'affiche d'un coup, la grande ne la remplace qu'une fois entièrement décodée (pas d'image à moitié chargée) */
+    else if(im.tagName==='IMG'&&im.srcset){const g=im.srcset.match(/(\S+) 2400w/)[1];im.removeAttribute('srcset');im.removeAttribute('sizes');
+      if(!im.complete){im.style.opacity=0;const p0=im.src,n=new Image();n.src=p0;n.decode().catch(()=>{}).then(()=>{im.style.opacity=''})}
+      const besoin=()=>(im.clientWidth||innerWidth/(large.matches?3:1))*devicePixelRatio>1050;
+      if(besoin()){const h=new Image();h.src=g;h.decode().then(()=>{if(im.isConnected)im.src=g}).catch(()=>{})}}
     const a=el('a',{href:lien(p.id)},legende(p,0),el('div',{className:p.duo?'boite':'apercu'},im)),li=el('li',{className:p.duo?'duo':''},a);
     return li});
   /* grand écran : trois colonnes indépendantes ; chaque projet va dans la colonne la moins haute, sans trou sous les images horizontales */
