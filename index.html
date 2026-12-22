@@ -59,7 +59,7 @@ main{padding:0 var(--g) 96px;min-height:70vh}
 @media(min-width:1000px){
   main{padding-bottom:clamp(120px,12vw,220px)}
   /* grand écran : une colonne par projet, le titre collé sous son image */
-  #liste{column-gap:var(--g);row-gap:clamp(40px,4vw,72px);align-items:start}
+  #liste{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);row-gap:clamp(48px,5vw,96px);align-items:start}
   #liste>li,#liste>li.duo{grid-column:auto;aspect-ratio:auto}
   #liste a,#liste .duo a{display:flex;flex-direction:column-reverse;gap:12px}
   .txt{padding-right:8%}
