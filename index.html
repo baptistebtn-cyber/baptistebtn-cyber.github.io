@@ -223,7 +223,7 @@ const projets=[
    {r:3994/4994,src:"images/bare-bones/06",alt:["The splintered end of a fallen trunk in the grass","L’extrémité éclatée d’un tronc tombé dans l’herbe"]},
    {r:3994/2664,src:"images/bare-bones/07",alt:["Pale dead branches spread over brown moorland","Des branches mortes pâles étalées sur la lande brune"]},
    {r:3994/4994,src:"images/bare-bones/08",alt:["A dark mountain peak above the moor under a blue sky","Un sommet sombre au-dessus de la lande, sous un ciel bleu"]}]},
- {id:"chess",cat:"Photo",t:"Chess",cred:[["Character design: Anaëlle Saba","Character design : Anaëlle Saba"],["Crafting: Simon Cadilhac","Fabrication : Simon Cadilhac"]],g:"#d8c3a3",duo:true,vues:[
+ {id:"chess",cat:"Photo",t:"Chess",role:["Art direction, photography and stop motion animation","Direction artistique, photographie et animation en stop motion"],cred:[["Character design: Anaëlle Saba","Character design : Anaëlle Saba"],["Crafting and stop motion animation: Simon Cadilhac","Fabrication et animation en stop motion : Simon Cadilhac"]],g:"#d8c3a3",duo:true,vues:[
    {r:1,video:"gifs/jeu/06.mp4",src:"images/jeu/07",alt:["A game unfolding, filmed from above and from further away","Une partie qui se déroule, filmée d’en haut et de plus loin"]},
    {r:1,src:"images/jeu/01",alt:["Wooden pieces standing on a green board, softly out of focus","Pions en bois debout sur un plateau vert, dans un léger flou"]},
    {r:1,src:"images/jeu/02",alt:["The game in its wooden box on the green board","Le jeu rangé dans sa boîte en bois, posée sur le plateau vert"]},
@@ -279,7 +279,7 @@ const vueVideo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x
 const boucle=w=>{const v=el('video',{muted:true,defaultMuted:true,loop:true,playsInline:true,preload:'metadata',poster:w.src?w.src+'-p.jpg':'',src:w.video,disablePictureInPicture:true});
   v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-label',d(w.alt||''));vueVideo.observe(v);return v};
 /* filtres */
-const NOMS={Tout:["All","Tout"],Photo:"Photo",Illustration:"Illustration",Musique:["Music","Musique"],GIF:["2D animation","Animation 2D"]};
+const NOMS={Tout:["All","Tout"],Photo:["Photography","Photographie"],Illustration:"Illustration",Musique:["Music","Musique"],GIF:["2D animation","Animation 2D"]};
 const cats=["Tout","Photo","Illustration","Musique","GIF"].filter(c=>c==="Tout"||projets.some(p=>p.cat===c)); /* une rubrique apparaît dès qu'elle a un projet */let filtre="Tout";
 cats.forEach(c=>$('#filtres').append(el('button',{value:c,onclick(){filtre=c;const v=c==='Musique'?'music':'index';(location.hash.slice(1)||'index')!==v?location.hash=v:afficher()}})));
 
