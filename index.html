@@ -70,8 +70,6 @@ main{padding:0 var(--g) 96px;min-height:70vh}
   #liste a:hover .apercu,#liste a:focus-visible .apercu{opacity:1}
 }
 @media(min-width:1000px) and (hover:none){.apercu{opacity:1}}
-/* sur ordinateur : une seule image visible, celle du dernier projet survolé */
-@media(min-width:1000px) and (hover:hover){#liste .boite{opacity:0}#liste li.on .boite{opacity:1}}
 </style>
 <main>
   <ul class="grille" id="liste"></ul>
@@ -255,12 +253,11 @@ const cats=["Tout","Photo","Illustration","Musique","GIF"].filter(c=>c==="Tout"|
 cats.forEach(c=>$('#filtres').append(el('button',{value:c,onclick(){filtre=c;const v=c==='Musique'?'music':'index';(location.hash.slice(1)||'index')!==v?location.hash=v:afficher()}})));
 
 /* index */
-const allumer=li=>{if(!li)return;$('#liste>li.on')?.classList.remove('on');li.classList.add('on')};
 function index(){
   $('#liste').replaceChildren(...projets.filter(p=>!p.lecteur&&(filtre==="Tout"||p.cat===filtre)).map(p=>{
     const im=visuel(p,0,'(min-width:1000px) 20vw, 100vw'),a=el('a',{href:'#'+p.id},legende(p,0),el('div',{className:p.duo?'boite':'apercu'},im)),li=el('li',{className:p.duo?'duo':''},a);
-    li.addEventListener('mouseenter',()=>allumer(li));a.addEventListener('focus',()=>allumer(li));return li}));
-  allumer($('#liste>li'));montrer('#liste');
+    return li}));
+  montrer('#liste');
 }
 /* page projet : une photo à la fois */
 let total=0;
