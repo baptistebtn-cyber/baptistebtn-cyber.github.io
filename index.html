@@ -63,7 +63,9 @@ main{padding:0 var(--g) 96px;min-height:70vh}
   #liste>li,#liste>li.duo{grid-column:auto;aspect-ratio:auto}
   #liste a,#liste .duo a{display:flex;flex-direction:column-reverse;gap:12px}
   .txt{padding-right:8%}
-  .boite{aspect-ratio:1;display:flex;align-items:flex-start;overflow:hidden;flex:none}.boite>*{max-height:100%}.boite .haut{height:100%;width:auto}
+  /* chaque image garde son format, son titre juste dessous ; les verticales sont plafonnées en hauteur */
+  .boite{flex:none}.boite>*{width:min(100%,calc(min(72vh,640px) * var(--r,1)));height:auto}
+  #liste>.colonne{min-width:0}.pile{display:flex;flex-direction:column;gap:clamp(48px,5vw,96px)}#liste>.colonne{will-change:transform}
   /* projet sans image dans la grille : elle apparaît au survol */
   .apercu{flex:1;min-height:0;display:flex;align-items:flex-end;opacity:0}
   .apercu>*{height:100%;width:auto;max-width:100%;object-fit:cover;object-position:left bottom}
@@ -323,7 +325,7 @@ let lang='en';try{if(localStorage.getItem('langue')==='fr')lang='fr'}catch{}
 const d=x=>Array.isArray(x)?x[lang==='fr'?1:0]:x;
 const $=s=>document.querySelector(s),el=(n,p={},...k)=>{const e=Object.assign(document.createElement(n),p);e.append(...k);return e};
 const teinte=(g,i)=>`color-mix(in srgb,${g},${i%2?'#fff':'#000'} ${[0,14,9,22,5,17,12,26][i%8]}%)`;
-const visuel=(p,i,taille)=>{const w=p.vues[i],e=w.video?boucle(w):w.src?el('img',{sizes:taille||'(min-width:1000px) 40vw, 100vw',srcset:`${w.src}-p.jpg 1000w, ${w.src}-g.jpg 2400w`,src:w.src+'-p.jpg',alt:d(w.alt||''),decoding:'async'}):el('div',{className:'vide'});e.style.aspectRatio=w.r;e.style.background=teinte(p.g,i);if(w.r<1)e.classList.add('haut');return e};
+const visuel=(p,i,taille)=>{const w=p.vues[i],e=w.video?boucle(w):w.src?el('img',{sizes:taille||'(min-width:1000px) 40vw, 100vw',srcset:`${w.src}-p.jpg 1000w, ${w.src}-g.jpg 2400w`,src:w.src+'-p.jpg',alt:d(w.alt||''),decoding:'async'}):el('div',{className:'vide'});e.style.aspectRatio=w.r;e.style.setProperty('--r',w.r);e.style.background=teinte(p.g,i);if(w.r<1)e.classList.add('haut');return e};
 /* les phrases de rôle et de crédits finissent par un point */
 const point=t=>/[.!?…]$/.test(t)?t:t+'.';
 const legende=(p,an=1)=>el('div',{className:'txt'},el('h2',{textContent:d(p.t)}),...(p.s?[el('p',{textContent:d(p.s)})]:[]),el('p',{className:'m',textContent:d(NOMS[p.cat])+(!an?'':p.a?`, ${p.a}`:p.id.startsWith('projet-')?`, ${d(ANNEE)}`:'')}));
@@ -337,16 +339,30 @@ const NOMS={Tout:["All","Tout"],Photo:["Photography","Photographie"],Illustratio
 const cats=["Tout","Photo","Illustration","Musique","GIF"].filter(c=>c==="Tout"||projets.some(p=>p.cat===c)); /* une rubrique apparaît dès qu'elle a un projet */let filtre="Tout";
 cats.forEach(c=>$('#filtres').append(el('button',{value:c,onclick(){filtre=c;const v=c==='Musique'?'music':'index';(location.hash.slice(1)||'index')!==v?location.hash=v:afficher()}})));
 
+/* index : léger parallaxe sur grand écran, chaque colonne défile à sa propre vitesse */
+const vitesses=[0,0.07,0.035],calme=matchMedia('(prefers-reduced-motion: reduce)'),large=matchMedia('(min-width:1000px)');
+let attente=0;
+/* les colonnes partent alignées en haut, puis la 2e et la 3e remontent un peu plus vite que la 1re */
+function parallaxe(){attente=0;const piles=[...document.querySelectorAll('#liste>.colonne')],actif=large.matches&&!calme.matches&&!$('#liste').hidden;
+  piles.forEach((c,k)=>{const ty=actif?-Math.round(scrollY*(vitesses[k]||0)):0;c.style.transform=ty?`translateY(${ty}px)`:''})}
+const relancer=()=>{if(!attente)attente=requestAnimationFrame(parallaxe)};
+addEventListener('scroll',relancer,{passive:true});addEventListener('resize',relancer);
+large.addEventListener('change',()=>{if(!$('#liste').hidden)index()});
 /* index */
 function index(){
   /* sur « All », les sorties musicales sont regroupées en une seule vignette qui mène au lecteur */
   let liste=projets.filter(p=>!p.lecteur&&(filtre==="Tout"||p.cat===filtre));
   if(filtre==="Tout"){const mus=liste.filter(p=>p.cat==="Musique");if(mus.length){const i=liste.indexOf(mus[0]),c=mus.find(p=>p.id==="new-song-25")||mus[0];
     liste=liste.filter(p=>p.cat!=="Musique");liste.splice(i,0,{id:"music",cat:"Musique",t:"57 Atlantic",s:["EP and singles","EP et singles"],g:c.g,duo:true,vues:[c.vues[0]]})}}
-  $('#liste').replaceChildren(...liste.map(p=>{
-    const im=visuel(p,0,'(min-width:1000px) 20vw, 100vw'),a=el('a',{href:'#'+p.id},legende(p,0),el('div',{className:p.duo?'boite':'apercu'},im)),li=el('li',{className:p.duo?'duo':''},a);
-    return li}));
-  montrer('#liste');
+  const items=liste.map(p=>{
+    const im=visuel(p,0,'(min-width:1000px) 33vw, 100vw'),a=el('a',{href:'#'+p.id},legende(p,0),el('div',{className:p.duo?'boite':'apercu'},im)),li=el('li',{className:p.duo?'duo':''},a);
+    return li});
+  /* grand écran : trois colonnes indépendantes ; chaque projet va dans la colonne la moins haute, sans trou sous les images horizontales */
+  if(large.matches){const piles=[0,1,2].map(()=>el('ul',{className:'pile'})),h=[0,0,0];
+    items.forEach((li,i)=>{const r=liste[i].vues[0].r||1,k=h.indexOf(Math.min(...h));piles[k].append(li);h[k]+=Math.min(1/r,1.35)+.3});
+    $('#liste').replaceChildren(...piles.map(u=>el('li',{className:'colonne'},u)))}
+  else $('#liste').replaceChildren(...items);
+  montrer('#liste');requestAnimationFrame(parallaxe);
 }
 /* page projet : une photo à la fois */
 let total=0;
