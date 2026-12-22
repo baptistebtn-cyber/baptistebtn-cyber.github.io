@@ -305,16 +305,16 @@ const poser=(elan=0)=>{const o=o0(),p=pasF(),v=vit,fait=xf-gdep;let dir=Math.abs
   const loin=xf+v/9+elan,q=(loin-o)/p;let n=dir>0?Math.ceil(q-.05):dir<0?Math.floor(q+.05):Math.round(q);
   n=Math.max(0,Math.min(albums.length-1,n));const t=Math.round(o+n*p),D=Math.abs(t-xf);
   /* raideur choisie pour que la vitesse ne fasse que décroître, sans dépasser la pochette */
-  ws=v*Math.sign(t-xf)>20&&D>1?Math.max(3,Math.min(22,1.5*Math.abs(v)/D)):3.6;pose=true;viser(t)};
+  ws=v*Math.sign(t-xf)>20&&D>1?Math.max(8,Math.min(30,1.5*Math.abs(v)/D)):9;pose=true;viser(t)};
 const caler=()=>{};
 flux.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();
   const now=performance.now(),d=e.deltaX*(e.deltaMode===1?40:1)*.6,ad=Math.abs(d);
-  if(now-dernier>200){pic=0;pose=false;ws=16;gdep=vise2??flux.scrollLeft}dernier=now;clearTimeout(fin2);
+  if(now-dernier>200){pic=0;pose=false;ws=22;gdep=vise2??flux.scrollLeft}dernier=now;clearTimeout(fin2);
   if(pose)return; /* la traîne d'inertie du Mac est déjà prise en compte */
   if(ad>pic)pic=ad;
   if(pic>6&&ad<pic*.7){poser(d*6);return} /* l'élan retombe : on vise l'arrivée */
   viser((vise2??flux.scrollLeft)+d);fin2=setTimeout(()=>{if(!pose)poser()},90)},{passive:false});
-const aller=(i,b=doux())=>{i=Math.max(0,Math.min(albums.length-1,i));if($('#lecteur').hidden){alb=i;return}const t=Math.round(o0()+i*pasF());pose=true;ws=11;if(b==='instant'){cancelAnimationFrame(anim);anim=0;vise2=null;vit=0;flux.scrollLeft=t;pente()}else viser(t)};
+const aller=(i,b=doux())=>{i=Math.max(0,Math.min(albums.length-1,i));if($('#lecteur').hidden){alb=i;return}const t=Math.round(o0()+i*pasF());pose=true;ws=13;if(b==='instant'){cancelAnimationFrame(anim);anim=0;vise2=null;vit=0;flux.scrollLeft=t;pente()}else viser(t)};
 const enCours=(a,n)=>choisi&&choisi[0]===a&&choisi[1]===n;
 function fiche(){const a=albums[alb];$('#alb').textContent=d(a.t);$('#alb-s').textContent=d(a.s);$('#etat').textContent=a.a||d(ANNEE).replace(/^./,c=>c.toUpperCase());
   $('#pistes').replaceChildren(...a.sons.map((m,n)=>{const b=el('button',{onclick:()=>enCours(alb,n)&&son.hasAttribute('src')?bascule():lire(alb,n)},el('b',{style:'font-weight:inherit',textContent:d(m.t)}),el('span',{textContent:m.src?m.d||'':d(['Coming soon','À venir'])}));b.setAttribute('aria-current',!!enCours(alb,n));return el('li',{},b)}));
