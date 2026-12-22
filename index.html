@@ -265,7 +265,8 @@ const projets=[
    {r:4/5,src:"images/cowboys/06",alt:["Animation sheets on a table beside a blue pencil and a cup","Feuilles d'animation sur une table, à côté d'un crayon bleu et d'une tasse"]}]},
  {id:"runner",cat:"GIF",t:"Runner",a:2023,s:["Mixed media animation","Animation en techniques mixtes"],g:"#1c2350",duo:true,
   role:["2D animation hand-drawn on paper and sound design","Animation 2D dessinée à la main sur papier et sound design"],
-  cred:[["Co-directed with Renaud de Saint Albin, 3D background animation","Coréalisé avec Renaud de Saint Albin, animation 3D du décor"]],
+  co:["Co-directed with Renaud de Saint Albin","Coréalisé avec Renaud de Saint Albin"],
+  cred:[["3D animation and compositing: Renaud de Saint Albin","Animation 3D et compositing : Renaud de Saint Albin"]],
   son:"gifs/exp/boucle.wav",
   vues:[{r:16/9,video:"gifs/exp/boucle.mp4",src:"images/exp/01",alt:["A hand-drawn man sings in front of 3D palm trees and glowing shapes at night","Un homme dessiné à la main chante devant des palmiers et des formes lumineuses en 3D, la nuit"]}]},
  {id:"panettone",cat:"Illustration",t:"Panettone",a:2025,s:"Cowboys Agency",role:["Illustration","Illustration"],cred:[["Photography: Thomas Tissandier","Photographie : Thomas Tissandier"]],g:"#eef0ea",duo:true,vues:[
@@ -336,7 +337,7 @@ function projet(p,debut=0){
   if(total>1){scene.onmousemove=e=>scene.className=cote(e)<0?'gauche':'droite';scene.onclick=e=>{if(souris.matches)voir(pos()+cote(e))}}
   const bouton=(n,x,t)=>el('button',{innerHTML:trait(x),ariaLabel:d(t),onclick:()=>voir(pos()+n)});
   $('#projet').replaceChildren(
-    el('div',{className:'cote'},legende(p),...(p.role?[el('p',{className:'role',textContent:point(d(p.role))})]:[]),...(p.cred||[]).map(c=>el('p',{className:'role',textContent:point(d(c))})),...(p.txt||p.id.startsWith('projet-')?[el('p',{textContent:d(p.txt||['A few lines about the project, your role and the people you made it with.','Quelques lignes sur le projet, ton rôle et les personnes avec qui tu l’as fait.'])})]:[])),
+    el('div',{className:'cote'},legende(p),...(p.co?[el('p',{className:'role',textContent:point(d(p.co))})]:[]),...(p.role?[el('p',{className:'role',textContent:point(d(p.role))})]:[]),...(p.cred||[]).map(c=>el('p',{className:'role',textContent:point(d(c))})),...(p.txt||p.id.startsWith('projet-')?[el('p',{textContent:d(p.txt||['A few lines about the project, your role and the people you made it with.','Quelques lignes sur le projet, ton rôle et les personnes avec qui tu l’as fait.'])})]:[])),
     scene,
     ...(total>1?[el('div',{className:'fleches'},bouton(-1,'M26 14H3M12 5l-9 9 9 9',['Previous photo','Photo précédente']),compte,bouton(1,'M2 14h23M16 5l9 9-9 9',['Next photo','Photo suivante']))]:[]),
     ...(p.son?[el('button',{className:'sonbt',id:'sonbt',ariaPressed:'false',onclick:()=>gifSon.actif?gifSon.couper():gifSon.activer(p)})]:[]),
