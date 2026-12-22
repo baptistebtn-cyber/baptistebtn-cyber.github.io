@@ -373,7 +373,9 @@ const voir=i=>{const c=$('#scene');c.scrollTo({left:((i+total)%total)*c.clientWi
 const trait=x=>`<svg viewBox="0 0 28 28" aria-hidden="true"><path d="${x}"/></svg>`;
 function projet(p,debut=0){
   total=p.vues.length;const liste=projets.filter(q=>q.cat!=='Musique'),suivant=liste[(liste.indexOf(p)+1)%liste.length];
-  const compte=el('span',{ariaLive:'polite'}),scene=el('div',{id:'scene',tabIndex:-1},...p.vues.map((w,i)=>{const e=visuel(p,i,'(min-width:1000px) 80vw, 100vw');e.classList.remove('haut');e.style.setProperty('--r',w.r);if(i>1)e.loading='lazy';return el('div',{},e)}));
+  const compte=el('span',{ariaLive:'polite'}),scene=el('div',{id:'scene',tabIndex:-1},...p.vues.map((w,i)=>{const e=visuel(p,i,'(min-width:1000px) 80vw, 100vw');e.classList.remove('haut');e.style.setProperty('--r',w.r);
+    /* toutes les images de la série se chargent dès l'ouverture ; la petite version s'affiche tout de suite en attendant la grande */
+    if(e.tagName==='IMG'){e.style.background=`${teinte(p.g,i)} url(${w.src}-p.jpg) center/100% 100% no-repeat`;if(i<2)e.fetchPriority='high'}return el('div',{},e)}));
   const maj=()=>{compte.textContent=`${pos()+1} / ${total}`;const sb=$('#sonbt');if(sb)sb.hidden=pos()>0&&!gifSon.actif};
   scene.addEventListener('scroll',maj,{passive:true});
   const cote=e=>e.clientX<innerWidth*.6?-1:1,souris=matchMedia('(hover:hover)');
