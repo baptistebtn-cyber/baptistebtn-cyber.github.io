@@ -412,7 +412,13 @@ const point=t=>/[.!?…]$/.test(t)?t:t+'.';
 const legende=(p,an=1)=>el('div',{className:'txt'},el('h2',{textContent:d(p.t)}),...(p.s?[el('p',{textContent:d(p.s)})]:[]),el('p',{className:'m',textContent:d(NOMS[p.cat])+(!an?'':p.a?`, ${p.a}`:p.id.startsWith('projet-')?`, ${d(ANNEE)}`:'')}));
 
 /* boucles vidéo : muettes, en lecture seulement quand on les voit */
-const vueVideo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.2});
+/* boucles vidéo : elles jouent dès qu'elles sont visibles, et on réessaie tant qu'elles n'ont pas démarré
+   (chargement pas fini, navigateur qui refuse un premier essai, retour sur l'onglet…) */
+const visibles=new Set();
+const lance=v=>{if(!v.isConnected||!v.paused)return;v.muted=true;v.play().catch(()=>{v.addEventListener('canplay',()=>{if(visibles.has(v))v.play().catch(()=>{})},{once:true})})};
+const vueVideo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){visibles.add(v);v.preload='auto';lance(v)}else{visibles.delete(v);v.pause()}}),{threshold:0,rootMargin:'150px 0px'});
+setInterval(()=>{if(document.hidden)return;visibles.forEach(v=>v.isConnected?lance(v):visibles.delete(v))},1000);
+const relance=()=>visibles.forEach(lance);document.addEventListener('visibilitychange',()=>{if(!document.hidden)relance()});addEventListener('pageshow',relance);addEventListener('touchstart',relance,{passive:true,once:true});
 const boucle=w=>{const v=el('video',{muted:true,defaultMuted:true,loop:true,playsInline:true,preload:'metadata',poster:w.src?w.src+'-p.jpg':'',src:w.video,disablePictureInPicture:true});
   v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-label',d(w.alt||''));vueVideo.observe(v);return v};
 /* filtres */
