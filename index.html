@@ -413,6 +413,8 @@ addEventListener('hashchange',route);history.scrollRestoration='manual';
 
 /* page musique */
 const albums=projets.filter(p=>p.cat==='Musique'),flux=$('#flux'),son=new Audio();let alb=0,piste=0,choisi=null,img=0;
+/* dès que la page est prête, on précharge les petites pochettes pour que la page Music s'affiche sans attente */
+(window.requestIdleCallback||(f=>setTimeout(f,800)))(()=>albums.forEach(a=>{const i=new Image();i.src=a.vues[0].src+'-p.jpg'}));
 /* aller à un moment du morceau ; si l'hébergeur ne permet pas d'avancer, on charge le fichier en entier */
 let vise=0,charge='';
 const placer=async t=>{if(!isFinite(t))return;vise=t;if(son.seekable.length&&son.seekable.end(0)>0){son.currentTime=t;return}
@@ -481,7 +483,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mini-l').hidden){e.stop
 $('#mini-x').onclick=()=>{son.pause();son.removeAttribute('src');son.load();choisi=null;$('#avance').disabled=true;$('#avance').value=0;$('#avance').style.setProperty('--p','0%');$('#t1').textContent=$('#t2').textContent='0:00';fiche();mini()};
 $('#avance').oninput=e=>{placer(e.target.value/1000*son.duration)};
 function musique(p){
-  flux.replaceChildren(...albums.map((a,i)=>{const b=el('button',{onclick:()=>aller(i)},el('span',{className:'pochette'},visuel(a,0,'(min-width:1000px) 30vw, 64vw')));b.setAttribute('aria-label',`${d(a.t)}, ${i+1} / ${albums.length}`);return b}));
+  flux.replaceChildren(...albums.map((a,i)=>{const im=visuel(a,0,'(min-width:1000px) 30vw, 64vw');
+    /* la petite pochette (déjà préchargée) s'affiche tout de suite, la grande la remplace dès qu'elle arrive */
+    if(im.tagName==='IMG'){im.style.background=`${teinte(a.g,0)} url(${a.vues[0].src}-p.jpg) center/100% 100% no-repeat`;im.fetchPriority='high'}
+    const b=el('button',{onclick:()=>aller(i)},el('span',{className:'pochette'},im));b.setAttribute('aria-label',`${d(a.t)}, ${i+1} / ${albums.length}`);return b}));
   montrer('#lecteur');if(p)alb=albums.indexOf(p);else if(!musique.vu)alb=Math.floor(albums.length/2);musique.vu=true;const n=alb;aller(n,'instant');alb=n;fiche();pente();
 }
 addEventListener('keydown',e=>{if(document.body.classList.contains('dans-musique')&&e.target.type!=='range'){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();aller(alb+(e.key==='ArrowLeft'?-1:1))}return}
