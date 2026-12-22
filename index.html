@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* sur baptisteboutin.com, les adresses sont propres (/music, /shells…) */window.CHEMINS=/(^|\.)baptisteboutin\.com$|github\.io$/.test(location.hostname)||/[?&]chemins/.test(location.search);if(CHEMINS)document.write('<base href="/">')</script>
 <title>Baptiste Boutin</title>
 <meta name="description" content="Baptiste Boutin, multidisciplinary designer and art director. Photography, illustration, music and animation.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -43,10 +44,10 @@ img,video,.vide{display:block;width:100%;height:auto}
 @media(min-width:1000px){.dans-projet .entete{padding-bottom:var(--g)}.dans-projet .retour{display:block!important;grid-column:4;grid-row:1}.dans-projet .liens{display:flex}}
 </style>
 <header class="entete">
-  <a href="#index">Baptiste Boutin</a>
-  <a class="retour" href="#index" data-fr="Tous les projets">All projects</a>
+  <a href="#index" data-r="">Baptiste Boutin</a>
+  <a class="retour" href="#index" data-r="" data-fr="Tous les projets">All projects</a>
   <div class="filtres" id="filtres" role="group" aria-label="Filter projects"></div>
-  <div class="liens"><a href="#about" data-fr="À propos">About</a><a href="#contact">Contact</a><button id="langue" lang="fr" aria-label="Passer le site en français">FR</button></div>
+  <div class="liens"><a href="#about" data-r="about" data-fr="À propos">About</a><a href="#contact" data-r="contact">Contact</a><button id="langue" lang="fr" aria-label="Passer le site en français">FR</button></div>
 </header>
 
 <style>
@@ -304,6 +305,9 @@ const projets=[
    {r:4000/5000,src:"images/shells-2/03",alt:["Close-up of the mother-of-pearl inside an abalone shell on brown paper","Gros plan sur la nacre à l’intérieur d’un ormeau, sur papier brun"]},
    {r:4000/5000,src:"images/shells-2/04",alt:["Two open turban shells side by side in hard light","Deux coquilles de turbo ouvertes côte à côte, en lumière dure"]},
    {r:4000/5000,src:"images/shells-2/05",alt:["An abalone shell seen from above on brown paper","Un ormeau vu d’en haut sur papier brun"]}]},
+ {id:"faces",cat:"Photo",t:"Faces",role:["Art direction and photography","Direction artistique et photographie"],g:"#2c3128",duo:true,vues:[
+   {r:3151/3927,src:"images/faces/01",alt:["Portrait of a young man in a wet olive jacket among birch trees at dusk","Portrait d’un jeune homme en veste olive mouillée parmi les bouleaux, au crépuscule"]},
+   {r:3240/4724,src:"images/faces/02",alt:["Close-up of his face, eyes turned to the side, against the trees","Gros plan sur son visage, le regard de côté, devant les arbres"]}]},
  {id:"cash-machine",cat:"Musique",t:"cash machine",s:"57 Atlantic, single",a:2026,g:"#b9ae98",duo:true,
   vues:[{r:1,src:"images/cash-machine/01",alt:["Single cover: a torn hole in a cream wall above grey paving, in hard sunlight","Pochette du single : trou déchiré dans une paroi crème au-dessus de dalles grises, en plein soleil"]}],
   sons:[{t:"cash machine",d:"3:45",src:"sons/cash-machine/01-cash-machine.mp3"}]},
@@ -343,7 +347,12 @@ const boucle=w=>{const v=el('video',{muted:true,defaultMuted:true,loop:true,play
 /* filtres */
 const NOMS={Tout:["All","Tout"],Photo:["Photography","Photographie"],Illustration:"Illustration",Musique:["Music","Musique"],GIF:["2D animation","Animation 2D"]};
 const cats=["Tout","Photo","Illustration","Musique","GIF"].filter(c=>c==="Tout"||projets.some(p=>p.cat===c)); /* une rubrique apparaît dès qu'elle a un projet */let filtre="Tout";
-cats.forEach(c=>$('#filtres').append(el('button',{value:c,onclick(){filtre=c;const v=c==='Musique'?'music':'index';(location.hash.slice(1)||'index')!==v?location.hash=v:afficher()}})));
+/* adresses : baptisteboutin.com, /photography, /illustration, /music, /2d-animation, /about, /contact, /<projet> */
+const RUB={Tout:'',Photo:'photography',Illustration:'illustration',Musique:'music',GIF:'2d-animation'};
+const lien=r=>CHEMINS?'/'+r:'#'+(r||'index');
+const adresse=()=>{if(CHEMINS&&location.hash.length>1)return location.hash.slice(1)==='index'?'':location.hash.slice(1);let r=CHEMINS?decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').replace(/\/?index\.html$/,''):location.hash.slice(1);return r==='index'?'':r};
+const aller_=r=>{if(adresse()===r){afficher();return}if(CHEMINS){history.pushState(null,'',lien(r));route()}else location.hash=r||'index'};
+cats.forEach(c=>$('#filtres').append(el('button',{value:c,onclick(){aller_(RUB[c])}})));
 
 /* index : léger parallaxe sur grand écran, chaque colonne défile à sa propre vitesse */
 const vitesses=[0,0.07,0.035],calme=matchMedia('(prefers-reduced-motion: reduce)'),large=matchMedia('(min-width:1000px)');
@@ -363,7 +372,7 @@ function index(){
   if(filtre==="Tout"){const mus=liste.filter(p=>p.cat==="Musique");if(mus.length){const i=liste.indexOf(mus[0]),c=mus.find(p=>p.id==="new-song-25")||mus[0];
     liste=liste.filter(p=>p.cat!=="Musique");liste.splice(i,0,{id:"music",cat:"Musique",t:"57 Atlantic",s:["EP and singles","EP et singles"],g:c.g,duo:true,vues:[c.vues[0]]})}}
   const items=liste.map(p=>{
-    const im=visuel(p,0,'(min-width:1000px) 33vw, 100vw'),a=el('a',{href:'#'+p.id},legende(p,0),el('div',{className:p.duo?'boite':'apercu'},im)),li=el('li',{className:p.duo?'duo':''},a);
+    const im=visuel(p,0,'(min-width:1000px) 33vw, 100vw'),a=el('a',{href:lien(p.id)},legende(p,0),el('div',{className:p.duo?'boite':'apercu'},im)),li=el('li',{className:p.duo?'duo':''},a);
     return li});
   /* grand écran : trois colonnes indépendantes ; chaque projet va dans la colonne la moins haute, sans trou sous les images horizontales */
   if(large.matches){const piles=[0,1,2].map(()=>el('ul',{className:'pile'})),h=[0,0,0];
@@ -392,12 +401,14 @@ function projet(p,debut=0){
     scene,
     ...(total>1?[el('div',{className:'fleches'},bouton(-1,'M26 14H3M12 5l-9 9 9 9',['Previous photo','Photo précédente']),compte,bouton(1,'M2 14h23M16 5l9 9-9 9',['Next photo','Photo suivante']))]:[]),
     ...(p.son?[el('button',{className:'sonbt',id:'sonbt',ariaPressed:'false',onclick:()=>gifSon.actif?gifSon.couper():gifSon.activer(p)})]:[]),
-    el('a',{className:'suite',href:'#'+suivant.id,textContent:d(['Next project','Projet suivant'])}));
+    el('a',{className:'suite',href:lien(suivant.id),textContent:d(['Next project','Projet suivant'])}));
   montrer('#projet');gifSon.etiquette();if(debut)voir(debut);maj();
 }
 const montrer=s=>{if(s!=='#projet')gifSon?.couper();document.body.classList.toggle('dans-projet',s==='#projet');document.body.classList.toggle('dans-musique',s==='#lecteur');['#liste','#projet','#lecteur','#apropos'].forEach(k=>$(k).hidden=k!==s);[...$('#filtres').children].forEach(b=>b.setAttribute('aria-pressed',(s==='#liste'||s==='#lecteur')&&b.value===filtre))};
 let haut=0,ici='index';
-const route=()=>{const h=location.hash.slice(1)||'index';
+const route=()=>{const r=adresse(),c=Object.keys(RUB).find(k=>RUB[k]===r&&k!=='Musique');if(c!==undefined)filtre=c;const h=c!==undefined?'index':r;
+  if(CHEMINS){const propre=lien(r);if(location.pathname!==propre||location.hash)history.replaceState(null,'',propre)}
+  {const b=$('.retour');b.dataset.r=filtre==='Musique'?'':RUB[filtre];b.href=lien(b.dataset.r)}
   if(ici==='index'&&h!=='index')haut=scrollY;
   const retour=h==='index'&&ici!=='index';ici=h;
   afficher();
@@ -409,7 +420,9 @@ const traduire=()=>{gifSon?.etiquette?.();document.documentElement.lang=lang;doc
   $('#filtres').setAttribute('aria-label',d(['Filter projects','Filtrer les projets']));
   const b=$('#langue');b.textContent=lang==='fr'?'EN':'FR';b.lang=lang==='fr'?'en':'fr';b.setAttribute('aria-label',lang==='fr'?'Switch the site to English':'Passer le site en français')};
 $('#langue').onclick=()=>{const y=scrollY,i=pos();lang=lang==='fr'?'en':'fr';try{localStorage.setItem('langue',lang)}catch{}traduire();afficher(i);scrollTo(0,y)};
-addEventListener('hashchange',route);history.scrollRestoration='manual';
+addEventListener('hashchange',route);addEventListener('popstate',route);
+/* liens internes : sur le vrai site, on change l'adresse sans recharger la page */
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const r=a.dataset.r??(CHEMINS&&a.getAttribute('href')?.startsWith('/')?a.getAttribute('href').slice(1):null);if(r==null)return;e.preventDefault();aller_(r)});history.scrollRestoration='manual';
 
 /* page musique */
 const albums=projets.filter(p=>p.cat==='Musique'),flux=$('#flux'),son=new Audio();let alb=0,piste=0,choisi=null,img=0;
@@ -484,16 +497,16 @@ $('#mini-x').onclick=()=>{son.pause();son.removeAttribute('src');son.load();choi
 $('#avance').oninput=e=>{placer(e.target.value/1000*son.duration)};
 function musique(p){
   flux.replaceChildren(...albums.map((a,i)=>{const im=visuel(a,0,'(min-width:1000px) 30vw, 64vw');
-    /* la petite pochette (déjà préchargée) s'affiche tout de suite, la grande la remplace dès qu'elle arrive */
-    if(im.tagName==='IMG'){im.style.background=`${teinte(a.g,0)} url(${a.vues[0].src}-p.jpg) center/100% 100% no-repeat`;im.fetchPriority='high'}
+    /* pochettes : une seule image de 1000 px, nette sur tous les écrans à cette taille, qui s'affiche d'un coup */
+    if(im.tagName==='IMG'){im.removeAttribute('srcset');im.removeAttribute('sizes');im.src=a.vues[0].src+'-p.jpg';im.fetchPriority='high';im.decoding='sync'}
     const b=el('button',{onclick:()=>aller(i)},el('span',{className:'pochette'},im));b.setAttribute('aria-label',`${d(a.t)}, ${i+1} / ${albums.length}`);return b}));
   montrer('#lecteur');if(p)alb=albums.indexOf(p);else if(!musique.vu)alb=Math.floor(albums.length/2);musique.vu=true;const n=alb;aller(n,'instant');alb=n;fiche();pente();
 }
 addEventListener('keydown',e=>{if(document.body.classList.contains('dans-musique')&&e.target.type!=='range'){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();aller(alb+(e.key==='ArrowLeft'?-1:1))}return}
   if(!document.body.classList.contains('dans-projet')||e.target.type==='range')return;
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();voir(pos()+(e.key==='ArrowLeft'?-1:1))}
-  if(e.key==='Escape')location.hash='index'});
-traduire();route();
+  if(e.key==='Escape')aller_(RUB[filtre]&&filtre!=='Musique'?RUB[filtre]:'')});
+traduire();if(!CHEMINS&&location.hash.length<2)history.replaceState(null,'','#index');document.querySelectorAll('a[data-r]').forEach(a=>a.href=lien(a.dataset.r));route();
 }
 </script>
 </body>
