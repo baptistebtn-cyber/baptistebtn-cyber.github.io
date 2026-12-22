@@ -203,6 +203,12 @@ body:not(.ecoute) #mini{display:none}
    ───────────────────────────────────────────────────────────── */
 const v=r=>({r}),T=["Project title","Titre du projet"];
 const projets=[
+ {id:"shells",cat:"Photo",t:"Shells",a:2025,role:["Art direction and photography","Direction artistique et photographie"],g:"#8f7f73",duo:true,vues:[
+   {r:3/2,src:"images/shells/01",alt:["Sea urchins, starfish, a crab shell and seashells on an oval silver tray","Oursins, étoiles de mer, carapace de crabe et coquillages sur un plat ovale en argent"]},
+   {r:3/2,src:"images/shells/02",alt:["The same shells seen closer on the scratched metal","Les mêmes coquillages vus de plus près sur le métal rayé"]},
+   {r:4/5,src:"images/shells/03",alt:["Mother-of-pearl inside of an abalone shell on brown paper","Intérieur nacré d’un ormeau sur papier brun"]},
+   {r:3213/4016,src:"images/shells/04",alt:["Close-up of a brittle star among shells on the scratched metal","Gros plan sur une ophiure parmi les coquillages, sur le métal rayé"]},
+   {r:2894/3617,src:"images/shells/05",alt:["Brittle star, sea urchins and shells laid out on the silver tray","Ophiure, oursins et coquillages disposés sur le plat en argent"]}]},
  {id:"sea-legs",cat:"Photo",t:"Sea Legs",a:2026,role:["Art direction and photography","Direction artistique et photographie"],s:["Isle of Skye, Scotland","Île de Skye, Écosse"],g:"#2f6fb0",duo:true,vues:[
    {r:3000/2000,src:"images/sea-legs/01",alt:["A lamb in profile on the ridge, looking out over the sea","Un agneau de profil sur la crête, tourné vers la mer"]},
    {r:3000/2000,src:"images/sea-legs/02",alt:["Three lambs on a grassy clifftop above the sea, one lying in the sun","Trois agneaux sur une falaise herbeuse au-dessus de la mer, l’un couché au soleil"]},
@@ -210,12 +216,6 @@ const projets=[
    {r:3000/2000,src:"images/sea-legs/04",alt:["A lamb walking along the cliff edge, cliffs and sea behind","Un agneau marchant au bord de la falaise, la mer derrière"]},
    {r:3000/2000,src:"images/sea-legs/05",alt:["A lamb mid-step on the grass, the letter A in white","Un agneau en pleine marche sur l’herbe, la lettre A en blanc"]},
    {r:3000/2000,src:"images/sea-legs/06",alt:["A lamb in profile on the edge, the letter B in white","Un agneau de profil au bord, la lettre B en blanc"]}]},
- {id:"shells",cat:"Photo",t:"Shells",a:2025,role:["Art direction and photography","Direction artistique et photographie"],g:"#8f7f73",duo:true,vues:[
-   {r:3/2,src:"images/shells/01",alt:["Sea urchins, starfish, a crab shell and seashells on an oval silver tray","Oursins, étoiles de mer, carapace de crabe et coquillages sur un plat ovale en argent"]},
-   {r:3/2,src:"images/shells/02",alt:["The same shells seen closer on the scratched metal","Les mêmes coquillages vus de plus près sur le métal rayé"]},
-   {r:4/5,src:"images/shells/03",alt:["Mother-of-pearl inside of an abalone shell on brown paper","Intérieur nacré d’un ormeau sur papier brun"]},
-   {r:3213/4016,src:"images/shells/04",alt:["Close-up of a brittle star among shells on the scratched metal","Gros plan sur une ophiure parmi les coquillages, sur le métal rayé"]},
-   {r:2894/3617,src:"images/shells/05",alt:["Brittle star, sea urchins and shells laid out on the silver tray","Ophiure, oursins et coquillages disposés sur le plat en argent"]}]},
  {id:"cowboys",cat:"GIF",t:"Cowboys Agency",a:2026,s:["Animated loop","Boucle animée"],g:"#efeee8",duo:true,
   role:["Art direction, direction, 2D animation hand-drawn on paper and sound design","Direction artistique, réalisation, animation 2D dessinée à la main sur papier et sound design"],
   son:"gifs/cowboys/boucle.wav",
@@ -307,11 +307,11 @@ const projets=[
  {id:"intro",cat:"Musique",t:"Intro",s:"57 Atlantic, single",a:2021,g:"#4a6ef0",duo:true,
   vues:[{r:1,src:"images/intro/01",alt:["Single cover: an angular golden structure against bands of red and blue","Pochette du single : une structure dorée anguleuse sur des bandes rouges et bleues"]}],
   sons:[{t:"Intro",d:"3:44",src:"sons/intro/01-intro.mp3"}]},
- {id:"fake-flowers",cat:"Photo",t:"Fake Flowers",a:2023,role:["Art direction and photography","Direction artistique et photographie"],g:"#4a5070",duo:true,
-  vues:[{r:3/2,src:"images/fake-flowers/01",alt:["A dense mass of artificial flowers in blues, purples and pinks","Un amas dense de fleurs artificielles bleues, violettes et roses"]}]},
  {id:"among-others",cat:"Illustration",t:"Among Others",a:2024,s:["Colored pencil on paper","Crayons de couleur sur papier"],g:"#f0e6d8",duo:true,vues:[
    {r:4252/3071,src:"images/among-others/01",alt:["A dense crowd seen from behind in bright coloured-pencil blocks","Une foule dense vue de dos en aplats vifs aux crayons de couleur"]},
-   {r:1,src:"images/among-others/02",alt:["Five faceless figures in profile walking over green grass, drawn in coloured pencil","Cinq silhouettes sans visage de profil marchant sur l’herbe verte, aux crayons de couleur"]}]}
+   {r:1,src:"images/among-others/02",alt:["Five faceless figures in profile walking over green grass, drawn in coloured pencil","Cinq silhouettes sans visage de profil marchant sur l’herbe verte, aux crayons de couleur"]}]},
+ {id:"fake-flowers",cat:"Photo",t:"Fake Flowers",a:2023,role:["Art direction and photography","Direction artistique et photographie"],g:"#4a5070",duo:true,
+  vues:[{r:3/2,src:"images/fake-flowers/01",alt:["A dense mass of artificial flowers in blues, purples and pinks","Un amas dense de fleurs artificielles bleues, violettes et roses"]}]}
 ];
 const ANNEE=["year","année"];
 
