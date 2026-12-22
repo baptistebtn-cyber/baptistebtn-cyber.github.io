@@ -228,6 +228,13 @@ const projets=[
  {id:"breakfast",cat:"Photo",t:"Breakfast",a:2024,role:["Art direction and photography","Direction artistique et photographie"],g:"#e6e8ec",duo:true,vues:[
    {r:2442/3386,src:"images/breakfast/01",alt:["A steel milk jug and a saucer holding thin, burnt-looking sheets","Un pot à lait en inox et une soucoupe portant de fines feuilles comme brûlées"]},
    {r:2168/2168,src:"images/breakfast/02",alt:["Close-up of the mottled sheets on the steel saucer","Gros plan sur les feuilles marbrées dans la soucoupe en inox"]}]},
+ {id:"panettone",cat:"Illustration",t:"Panettone",a:2025,s:"Cowboys Agency",role:["Illustration","Illustration"],cred:[["Photography: Thomas Tissandier","Photographie : Thomas Tissandier"]],g:"#eef0ea",duo:true,vues:[
+   {r:1152/1536,src:"images/panettone/01",alt:["A panettone wrapped in the illustrated paper, tied with raffia and a letter","Un panettone emballé dans le papier illustré, noué de raphia, avec une lettre"]},
+   {r:1280/1600,src:"images/panettone/02",alt:["The tracing-paper letter over the illustration","La lettre sur papier calque posée sur l’illustration"]},
+   {r:1280/1707,src:"images/panettone/03",alt:["Letters and tracing paper spread over the illustrated wrapping","Lettres et papier calque étalés sur le papier d’emballage illustré"]},
+   {r:2952/4130,src:"images/panettone/04",alt:["Illustration of pale birch trees in snow with the word Cowboys, printed 50×70","Illustration de bouleaux pâles dans la neige avec le mot Cowboys, impression 50×70"]}]},
+ {id:"nacre",cat:"Photo",t:"Nacre",a:2024,role:["Art direction and photography","Direction artistique et photographie"],g:"#dcdad6",duo:true,
+  vues:[{r:3000/3000,src:"images/nacre/01",alt:["An abalone shell, a mottled shard and an agate slice, framed by blocks of yellow, lilac and rust","Une coquille d’ormeau, un éclat marbré et une tranche d’agate, encadrés d’aplats jaune, lilas et rouille"]}]},
  {id:"chess",cat:"Photo",t:"Chess",role:["Art direction, photography and stop motion animation","Direction artistique, photographie et animation en stop motion"],cred:[["Character design: Anaëlle Saba","Character design : Anaëlle Saba"],["Crafting and stop motion animation: Simon Cadilhac","Fabrication et animation en stop motion : Simon Cadilhac"]],g:"#d8c3a3",duo:true,vues:[
    {r:1,video:"gifs/jeu/06.mp4",src:"images/jeu/07",alt:["A game unfolding, filmed from above and from further away","Une partie qui se déroule, filmée d’en haut et de plus loin"]},
    {r:1,src:"images/jeu/01",alt:["Wooden pieces standing on a green board, softly out of focus","Pions en bois debout sur un plateau vert, dans un léger flou"]},
@@ -243,6 +250,17 @@ const projets=[
    {r:1,src:"images/jeu/12",alt:["A brown piece lying among standing beige pieces","Un pion brun couché parmi des pions beiges debout"]},
    {r:1,src:"images/jeu/13",alt:["Close-up of a beige piece’s painted face","Gros plan sur le visage peint d’un pion beige"]},
    {r:1,src:"images/jeu/14",alt:["The board mid-game, with the box and sleeve nearby","Le plateau en cours de partie, avec la boîte et le fourreau à côté"]}]},
+ {id:"day-at-the-office",cat:"Photo",t:"day at the office",s:["Video and photography","Vidéo et photographie"],g:"#c9c6c0",duo:true,
+  co:["Co-directed with Edgar Desmichelle","Coréalisé avec Edgar Desmichelle"],
+  role:["Photos by Edgar Desmichelle and Baptiste Boutin","Photos d’Edgar Desmichelle et Baptiste Boutin"],
+  cred:[["Music: Boards of Canada, Turquoise Hexagon Sun","Musique : Boards of Canada, Turquoise Hexagon Sun"]],
+  son:"gifs/imprimante/boucle.wav",
+  vues:[{r:9/16,video:"gifs/imprimante/boucle.mp4",src:"images/imprimante/01",alt:["Printed photographs appearing one after another in a printer tray","Des photographies imprimées qui apparaissent l’une après l’autre dans le bac d’une imprimante"]}]},
+ {id:"stargazing",cat:"Illustration",t:"Stargazing",a:2026,s:["Colored pencil on paper","Crayons de couleur sur papier"],g:"#f6f3ea",duo:true,vues:[
+   {r:5000/2946,src:"images/stargazing/01",alt:["A woman in a mustard blouse leans back in a chrome armchair, gazing upward in a blue-shaded room","Une femme en chemisier moutarde, renversée dans un fauteuil chromé, regarde vers le haut dans une pièce aux ombres bleues"]}]},
+ {id:"sunny-day",cat:"Photo",t:"Sunny day + cigarettes",a:2023,s:["Shot on Canon AE-1","Photographié au Canon AE-1"],role:["Art direction and photography","Direction artistique et photographie"],cred:[["Selected for the Leica 100 years exhibition at the Palais de Tokyo","Sélectionnée pour l’exposition des 100 ans de Leica au Palais de Tokyo"]],g:"#cbbca6",duo:true,vues:[
+   {r:1956/2405,src:"images/sunny-day/01",alt:["Two cream lounge chairs on a sunlit terrace, an ashtray full of cigarette butts on the tiles","Deux fauteuils crème sur une terrasse au soleil, un cendrier plein de mégots sur le carrelage"]},
+   {r:1794/2220,src:"images/sunny-day/02",alt:["A cream lounge chair in profile on stone paving, a garden behind the glass","Un fauteuil crème de profil sur un dallage en pierre, un jardin derrière la vitre"]}]},
  {id:"exhibition",cat:"Photo",t:"Exhibition",a:2024,role:["Street photography","Photographie de rue"],g:"#9a9a98",duo:true,vues:[
    {r:3000/2249,src:"images/exhibition/01",alt:["A man seated on the mirror, reflected upside down with the dome","Un homme assis sur le miroir, reflété à l’envers avec la coupole"]},
    {r:3000/1999,src:"images/exhibition/02",alt:["Visitors standing on the mirror floor, looking at their phones","Des visiteurs debout sur le sol miroir, les yeux sur leur téléphone"]},
@@ -256,24 +274,6 @@ const projets=[
    {r:3000/2000,src:"images/exhibition/10",alt:["The crowded mirror floor seen from above","Le sol miroir plein de monde vu d’en haut"]},
    {r:3000/2000,src:"images/exhibition/11",alt:["A child hugging a woman from behind, both reflected in the mirror","Un enfant serrant une femme dans son dos, tous deux reflétés dans le miroir"]},
    {r:3000/2000,src:"images/exhibition/12",alt:["Visitors crouching and lying on the mirror floor of the rotunda","Des visiteurs accroupis et allongés sur le sol miroir de la rotonde"]}]},
- {id:"panettone",cat:"Illustration",t:"Panettone",a:2025,s:"Cowboys Agency",role:["Illustration","Illustration"],cred:[["Photography: Thomas Tissandier","Photographie : Thomas Tissandier"]],g:"#eef0ea",duo:true,vues:[
-   {r:1152/1536,src:"images/panettone/01",alt:["A panettone wrapped in the illustrated paper, tied with raffia and a letter","Un panettone emballé dans le papier illustré, noué de raphia, avec une lettre"]},
-   {r:1280/1600,src:"images/panettone/02",alt:["The tracing-paper letter over the illustration","La lettre sur papier calque posée sur l’illustration"]},
-   {r:1280/1707,src:"images/panettone/03",alt:["Letters and tracing paper spread over the illustrated wrapping","Lettres et papier calque étalés sur le papier d’emballage illustré"]},
-   {r:2952/4130,src:"images/panettone/04",alt:["Illustration of pale birch trees in snow with the word Cowboys, printed 50×70","Illustration de bouleaux pâles dans la neige avec le mot Cowboys, impression 50×70"]}]},
- {id:"day-at-the-office",cat:"Photo",t:"day at the office",s:["Video and photography","Vidéo et photographie"],g:"#c9c6c0",duo:true,
-  co:["Co-directed with Edgar Desmichelle","Coréalisé avec Edgar Desmichelle"],
-  role:["Photos by Edgar Desmichelle and Baptiste Boutin","Photos d’Edgar Desmichelle et Baptiste Boutin"],
-  cred:[["Music: Boards of Canada, Turquoise Hexagon Sun","Musique : Boards of Canada, Turquoise Hexagon Sun"]],
-  son:"gifs/imprimante/boucle.wav",
-  vues:[{r:9/16,video:"gifs/imprimante/boucle.mp4",src:"images/imprimante/01",alt:["Printed photographs appearing one after another in a printer tray","Des photographies imprimées qui apparaissent l’une après l’autre dans le bac d’une imprimante"]}]},
- {id:"stargazing",cat:"Illustration",t:"Stargazing",a:2026,s:["Colored pencil on paper","Crayons de couleur sur papier"],g:"#f6f3ea",duo:true,vues:[
-   {r:5000/2946,src:"images/stargazing/01",alt:["A woman in a mustard blouse leans back in a chrome armchair, gazing upward in a blue-shaded room","Une femme en chemisier moutarde, renversée dans un fauteuil chromé, regarde vers le haut dans une pièce aux ombres bleues"]}]},
- {id:"sunny-day",cat:"Photo",t:"Sunny day + cigarettes",a:2023,s:["Shot on Canon AE-1","Photographié au Canon AE-1"],role:["Art direction and photography","Direction artistique et photographie"],cred:[["Selected for the Leica 100 years exhibition at the Palais de Tokyo","Sélectionnée pour l’exposition des 100 ans de Leica au Palais de Tokyo"]],g:"#cbbca6",duo:true,vues:[
-   {r:1956/2405,src:"images/sunny-day/01",alt:["Two cream lounge chairs on a sunlit terrace, an ashtray full of cigarette butts on the tiles","Deux fauteuils crème sur une terrasse au soleil, un cendrier plein de mégots sur le carrelage"]},
-   {r:1794/2220,src:"images/sunny-day/02",alt:["A cream lounge chair in profile on stone paving, a garden behind the glass","Un fauteuil crème de profil sur un dallage en pierre, un jardin derrière la vitre"]}]},
- {id:"nacre",cat:"Photo",t:"Nacre",a:2024,role:["Art direction and photography","Direction artistique et photographie"],g:"#dcdad6",duo:true,
-  vues:[{r:3000/3000,src:"images/nacre/01",alt:["An abalone shell, a mottled shard and an agate slice, framed by blocks of yellow, lilac and rust","Une coquille d’ormeau, un éclat marbré et une tranche d’agate, encadrés d’aplats jaune, lilas et rouille"]}]},
  {id:"runner",cat:"GIF",t:"Runner",a:2023,s:["Mixed media animation","Animation en techniques mixtes"],g:"#1c2350",duo:true,
   role:["2D animation hand-drawn on paper and sound design","Animation 2D dessinée à la main sur papier et sound design"],
   co:["Co-directed with Renaud de Saint Albin","Coréalisé avec Renaud de Saint Albin"],
