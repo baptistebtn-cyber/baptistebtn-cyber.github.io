@@ -223,14 +223,14 @@ const projets=[
    {r:3994/4994,src:"images/bare-bones/06",alt:["The splintered end of a fallen trunk in the grass","L’extrémité éclatée d’un tronc tombé dans l’herbe"]},
    {r:3994/2664,src:"images/bare-bones/07",alt:["Pale dead branches spread over brown moorland","Des branches mortes pâles étalées sur la lande brune"]},
    {r:3994/4994,src:"images/bare-bones/08",alt:["A dark mountain peak above the moor under a blue sky","Un sommet sombre au-dessus de la lande, sous un ciel bleu"]}]},
- {id:"jeu",cat:"Photo",t:["Untitled","Sans titre"],g:"#d8c3a3",duo:true,vues:[
+ {id:"chess",cat:"Photo",t:"Chess",cred:[["Character design: Anaël Saba","Character design : Anaël Saba"]],g:"#d8c3a3",duo:true,vues:[
+   {r:1,video:"gifs/jeu/06.mp4",src:"images/jeu/07",alt:["A game unfolding, filmed from above and from further away","Une partie qui se déroule, filmée d’en haut et de plus loin"]},
    {r:1,src:"images/jeu/01",alt:["Wooden pieces standing on a green board, softly out of focus","Pions en bois debout sur un plateau vert, dans un léger flou"]},
    {r:1,src:"images/jeu/02",alt:["The game in its wooden box on the green board","Le jeu rangé dans sa boîte en bois, posée sur le plateau vert"]},
    {r:1,video:"gifs/jeu/02.mp4",src:"images/jeu/03",alt:["Overhead view of the box of pieces on the board","Vue de la boîte de pions posée sur le plateau"]},
    {r:1,src:"images/jeu/04",alt:["The box half-covered by its green printed sleeve","La boîte à moitié couverte par son fourreau vert imprimé"]},
    {r:1,src:"images/jeu/05",alt:["Close-up of brown and beige pieces with painted eyes","Gros plan sur des pions bruns et beiges aux yeux peints"]},
    {r:1,video:"gifs/jeu/05.mp4",src:"images/jeu/06",alt:["Pieces laid out in a winding line on kraft paper","Pions alignés en une ligne sinueuse sur papier kraft"]},
-   {r:1,video:"gifs/jeu/06.mp4",src:"images/jeu/07",alt:["Pieces on the green squares of the board","Pions sur les cases vertes du plateau"]},
    {r:1,src:"images/jeu/08",alt:["A game in progress on the green squares","Une partie en cours sur les cases vertes"]},
    {r:1,src:"images/jeu/09",alt:["Pieces standing in rows with a shallow depth of field","Pions debout en rangs, faible profondeur de champ"]},
    {r:1,src:"images/jeu/10",alt:["Very close, blurred view of beige pieces","Vue très rapprochée et floue de pions beiges"]},
@@ -304,7 +304,7 @@ function projet(p,debut=0){
   if(total>1){scene.onmousemove=e=>scene.className=cote(e)<0?'gauche':'droite';scene.onclick=e=>{if(souris.matches)voir(pos()+cote(e))}}
   const bouton=(n,x,t)=>el('button',{innerHTML:trait(x),ariaLabel:d(t),onclick:()=>voir(pos()+n)});
   $('#projet').replaceChildren(
-    el('div',{className:'cote'},legende(p),...(p.role?[el('p',{className:'role',textContent:d(p.role)})]:[]),...(p.txt||p.id.startsWith('projet-')?[el('p',{textContent:d(p.txt||['A few lines about the project, your role and the people you made it with.','Quelques lignes sur le projet, ton rôle et les personnes avec qui tu l’as fait.'])})]:[])),
+    el('div',{className:'cote'},legende(p),...(p.role?[el('p',{className:'role',textContent:d(p.role)})]:[]),...(p.cred||[]).map(c=>el('p',{className:'role',textContent:d(c)})),...(p.txt||p.id.startsWith('projet-')?[el('p',{textContent:d(p.txt||['A few lines about the project, your role and the people you made it with.','Quelques lignes sur le projet, ton rôle et les personnes avec qui tu l’as fait.'])})]:[])),
     scene,
     ...(total>1?[el('div',{className:'fleches'},bouton(-1,'M26 14H3M12 5l-9 9 9 9',['Previous photo','Photo précédente']),compte,bouton(1,'M2 14h23M16 5l9 9-9 9',['Next photo','Photo suivante']))]:[]),
     ...(p.son?[el('button',{className:'sonbt',id:'sonbt',ariaPressed:'false',onclick:()=>gifSon.actif?gifSon.couper():gifSon.activer(p)})]:[]),
