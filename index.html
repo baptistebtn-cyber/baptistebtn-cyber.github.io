@@ -341,10 +341,12 @@ cats.forEach(c=>$('#filtres').append(el('button',{value:c,onclick(){filtre=c;con
 
 /* index : léger parallaxe sur grand écran, chaque colonne défile à sa propre vitesse */
 const vitesses=[0,0.07,0.035],calme=matchMedia('(prefers-reduced-motion: reduce)'),large=matchMedia('(min-width:1000px)');
-let attente=0;
-/* les colonnes partent alignées en haut, puis la 2e et la 3e remontent un peu plus vite que la 1re */
-function parallaxe(){attente=0;const piles=[...document.querySelectorAll('#liste>.colonne')],actif=large.matches&&!calme.matches&&!$('#liste').hidden;
-  piles.forEach((c,k)=>{const ty=actif?-Math.round(scrollY*(vitesses[k]||0)):0;c.style.transform=ty?`translateY(${ty}px)`:''})}
+let attente=0;const pos_=[0,0,0];
+/* les colonnes partent alignées en haut, puis la 2e et la 3e remontent un peu plus vite ; elles rattrapent le défilement avec un léger retard */
+function parallaxe(){attente=0;const piles=[...document.querySelectorAll('#liste>.colonne')],actif=large.matches&&!calme.matches&&!$('#liste').hidden;let encore=false;
+  piles.forEach((c,k)=>{const cible=actif?-scrollY*(vitesses[k]||0):0;pos_[k]+=(cible-pos_[k])*.14;if(Math.abs(cible-pos_[k])<.3)pos_[k]=cible;else encore=true;
+    const ty=Math.round(pos_[k]*10)/10;c.style.transform=ty?`translateY(${ty}px)`:''});
+  if(encore)relancer()}
 const relancer=()=>{if(!attente)attente=requestAnimationFrame(parallaxe)};
 addEventListener('scroll',relancer,{passive:true});addEventListener('resize',relancer);
 large.addEventListener('change',()=>{if(!$('#liste').hidden)index()});
@@ -444,15 +446,22 @@ $('#jouer').onclick=bascule;
 const gifSon={actif:false,ctx:null,buf:{},src:null,t0:0,suivi:0,
   icone(on){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>${on?'<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9l5 6M21 9l-5 6"/>'}</svg>`},
   etiquette(){const b=$('#sonbt');if(!b)return;b.textContent=d(this.actif?['Sound off','Couper le son']:['Sound on','Activer le son']);b.ariaPressed=this.actif},
+  /* iPhone : le Web Audio est coupé par le bouton silencieux ; on passe la session en « lecture » et on joue une piste muette en parallèle */
+  muet:null,
+  debloquer(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+    if(!this.muet){const n=800,b=new ArrayBuffer(44+n*2),w=new DataView(b),t=(o,x)=>[...x].forEach((c,i)=>w.setUint8(o+i,c.charCodeAt(0)));
+      t(0,'RIFF');w.setUint32(4,36+n*2,true);t(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,8000,true);w.setUint32(28,16000,true);w.setUint16(32,2,true);w.setUint16(34,16,true);t(36,'data');w.setUint32(40,n*2,true);
+      this.muet=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));this.muet.loop=true;this.muet.setAttribute('playsinline','')}
+    this.muet.play().catch(()=>{})},
   async activer(p){const v=$('#scene video');if(!v)return;son.pause();this.actif=true;this.etiquette();
-    try{this.ctx??=new(window.AudioContext||webkitAudioContext)();await this.ctx.resume();
+    try{this.debloquer();this.ctx??=new(window.AudioContext||webkitAudioContext)();this.ctx.resume();await this.ctx.resume();
       this.buf[p.son]??=await this.ctx.decodeAudioData(await(await fetch(p.son)).arrayBuffer());if(!this.actif)return;
       const b=this.buf[p.son],s=this.ctx.createBufferSource();s.buffer=b;s.loop=true;s.connect(this.ctx.destination);
       const D=b.duration,off=(v.currentTime||0)%D;s.start(0,off);this.src=s;this.t0=this.ctx.currentTime-off;v.play().catch(()=>{});
       clearInterval(this.suivi);this.suivi=setInterval(()=>{const V=v.duration||D,a=((this.ctx.currentTime-this.t0)%D)*V/D;let e=v.currentTime-a;if(e>V/2)e-=V;if(e<-V/2)e+=V;
         if(Math.abs(e)>.5){v.currentTime=a;v.playbackRate=1}else v.playbackRate=Math.max(.96,Math.min(1.04,D/V*(1-e*.8)))},200)}
     catch(e){console.error(e);this.couper()}},
-  couper(){if(!this.actif)return;this.actif=false;clearInterval(this.suivi);try{this.src?.stop()}catch{}this.src=null;const v=$('#scene video');if(v)v.playbackRate=1;this.etiquette()}};son.addEventListener('ended',()=>saut(1));
+  couper(){if(!this.actif)return;this.actif=false;clearInterval(this.suivi);try{this.src?.stop()}catch{}this.src=null;this.muet?.pause();const v=$('#scene video');if(v)v.playbackRate=1;this.etiquette()}};son.addEventListener('ended',()=>saut(1));
 son.addEventListener('timeupdate',()=>{const r=son.currentTime/son.duration||0;$('#avance').value=r*1000;$('#avance').style.setProperty('--p',r*100+'%');$('#t1').textContent=mmss(son.currentTime);$('#t2').textContent=mmss(son.duration);$('#mini').style.setProperty('--p',r*100+'%');$('#mini-p').value=r*1000;$('#mini time').textContent=mmss(son.currentTime)+' / '+mmss(son.duration)});
 $('#mini-j').onclick=()=>son.paused?son.play():son.pause();$('#mini-s').onclick=()=>saut(1);
 /* retour : au début du morceau, ou au précédent si on vient de commencer */
