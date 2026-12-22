@@ -298,6 +298,8 @@ const d=x=>Array.isArray(x)?x[lang==='fr'?1:0]:x;
 const $=s=>document.querySelector(s),el=(n,p={},...k)=>{const e=Object.assign(document.createElement(n),p);e.append(...k);return e};
 const teinte=(g,i)=>`color-mix(in srgb,${g},${i%2?'#fff':'#000'} ${[0,14,9,22,5,17,12,26][i%8]}%)`;
 const visuel=(p,i,taille)=>{const w=p.vues[i],e=w.video?boucle(w):w.src?el('img',{sizes:taille||'(min-width:1000px) 40vw, 100vw',srcset:`${w.src}-p.jpg 1000w, ${w.src}-g.jpg 2400w`,src:w.src+'-p.jpg',alt:d(w.alt||''),decoding:'async'}):el('div',{className:'vide'});e.style.aspectRatio=w.r;e.style.background=teinte(p.g,i);if(w.r<1)e.classList.add('haut');return e};
+/* les phrases de rôle et de crédits finissent par un point */
+const point=t=>/[.!?…]$/.test(t)?t:t+'.';
 const legende=(p,an=1)=>el('div',{className:'txt'},el('h2',{textContent:d(p.t)}),...(p.s?[el('p',{textContent:d(p.s)})]:[]),el('p',{className:'m',textContent:d(NOMS[p.cat])+(!an?'':p.a?`, ${p.a}`:p.id.startsWith('projet-')?`, ${d(ANNEE)}`:'')}));
 
 /* boucles vidéo : muettes, en lecture seulement quand on les voit */
@@ -334,7 +336,7 @@ function projet(p,debut=0){
   if(total>1){scene.onmousemove=e=>scene.className=cote(e)<0?'gauche':'droite';scene.onclick=e=>{if(souris.matches)voir(pos()+cote(e))}}
   const bouton=(n,x,t)=>el('button',{innerHTML:trait(x),ariaLabel:d(t),onclick:()=>voir(pos()+n)});
   $('#projet').replaceChildren(
-    el('div',{className:'cote'},legende(p),...(p.role?[el('p',{className:'role',textContent:d(p.role)})]:[]),...(p.cred||[]).map(c=>el('p',{className:'role',textContent:d(c)})),...(p.txt||p.id.startsWith('projet-')?[el('p',{textContent:d(p.txt||['A few lines about the project, your role and the people you made it with.','Quelques lignes sur le projet, ton rôle et les personnes avec qui tu l’as fait.'])})]:[])),
+    el('div',{className:'cote'},legende(p),...(p.role?[el('p',{className:'role',textContent:point(d(p.role))})]:[]),...(p.cred||[]).map(c=>el('p',{className:'role',textContent:point(d(c))})),...(p.txt||p.id.startsWith('projet-')?[el('p',{textContent:d(p.txt||['A few lines about the project, your role and the people you made it with.','Quelques lignes sur le projet, ton rôle et les personnes avec qui tu l’as fait.'])})]:[])),
     scene,
     ...(total>1?[el('div',{className:'fleches'},bouton(-1,'M26 14H3M12 5l-9 9 9 9',['Previous photo','Photo précédente']),compte,bouton(1,'M2 14h23M16 5l9 9-9 9',['Next photo','Photo suivante']))]:[]),
     ...(p.son?[el('button',{className:'sonbt',id:'sonbt',ariaPressed:'false',onclick:()=>gifSon.actif?gifSon.couper():gifSon.activer(p)})]:[]),
