@@ -58,12 +58,12 @@ main{padding:0 var(--g) 96px;min-height:70vh}
 @media(min-width:700px){#liste{column-gap:var(--g);align-items:start}}
 @media(min-width:1000px){
   main{padding-bottom:clamp(120px,12vw,220px)}
-  #liste{gap:var(--g);align-items:stretch}
-  #liste>li{aspect-ratio:1}#liste>li.duo{grid-column:span 2;aspect-ratio:auto}
-  #liste a{height:100%;flex-direction:column;gap:14px}
-  #liste .duo a{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);align-items:start}
-  .txt{padding-right:12%}
-  .boite{aspect-ratio:1}.boite>*{max-height:100%}.boite .haut{height:100%;width:auto}
+  /* grand écran : une colonne par projet, le titre collé sous son image */
+  #liste{column-gap:var(--g);row-gap:clamp(40px,4vw,72px);align-items:start}
+  #liste>li,#liste>li.duo{grid-column:auto;aspect-ratio:auto}
+  #liste a,#liste .duo a{display:flex;flex-direction:column-reverse;gap:12px}
+  .txt{padding-right:8%}
+  .boite{aspect-ratio:1;display:flex;align-items:flex-end;overflow:hidden;flex:none}.boite>*{max-height:100%}.boite .haut{height:100%;width:auto}
   /* projet sans image dans la grille : elle apparaît au survol */
   .apercu{flex:1;min-height:0;display:flex;align-items:flex-end;opacity:0}
   .apercu>*{height:100%;width:auto;max-width:100%;object-fit:cover;object-position:left bottom}
