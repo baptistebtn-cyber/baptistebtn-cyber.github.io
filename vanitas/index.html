@@ -238,7 +238,7 @@ const projets=[
    {r:3000/2000,src:"images/sea-legs/04",alt:["A lamb walking along the cliff edge, cliffs and sea behind","Un agneau marchant au bord de la falaise, la mer derrière"]},
    {r:3000/2000,src:"images/sea-legs/05",alt:["A lamb mid-step on the grass, the letter A in white","Un agneau en pleine marche sur l’herbe, la lettre A en blanc"]},
    {r:3000/2000,src:"images/sea-legs/06",alt:["A lamb in profile on the edge, the letter B in white","Un agneau de profil au bord, la lettre B en blanc"]}]},
- {id:"cowboys",cat:"GIF",t:"Cowboys Agency",a:2026,s:["Animated loop","Boucle animée"],g:"#efeee8",duo:true,
+ {id:"cowboys",cat:"GIF",t:"Cowboys Agency",a:2026,s:["Animated loop","Boucle animée"],g:"#efeee8",duo:true,tuile:{r:4/5,video:"gifs/cowboys/accueil.mp4",src:"images/cowboys/01",tot:true,alt:["Coloured-pencil animation: a galloping horse, a horse on a dinner plate, the word Cowboys","Animation aux crayons de couleur : un cheval au galop, un cheval sur une assiette, le mot Cowboys"]},
   role:["Art direction, direction, 2D animation hand-drawn on paper and sound design","Direction artistique, réalisation, animation 2D dessinée à la main sur papier et sound design"],
   son:"gifs/cowboys/boucle.wav",
   vues:[{r:4/5,video:"gifs/cowboys/boucle.mp4",src:"images/cowboys/01",alt:["Coloured-pencil animation: a galloping horse, a horse on a dinner plate, the word Cowboys","Animation aux crayons de couleur : un cheval au galop, un cheval sur une assiette, le mot Cowboys"]},
@@ -403,7 +403,7 @@ let lang='en';try{if(localStorage.getItem('langue')==='fr')lang='fr'}catch{}
 const d=x=>Array.isArray(x)?x[lang==='fr'?1:0]:x;
 const $=s=>document.querySelector(s),el=(n,p={},...k)=>{const e=Object.assign(document.createElement(n),p);e.append(...k);return e};
 const teinte=(g,i)=>`color-mix(in srgb,${g},${i%2?'#fff':'#000'} ${[0,14,9,22,5,17,12,26][i%8]}%)`;
-const visuel=(p,i,taille)=>{const w=p.vues[i],e=w.video?boucle(w):w.src?el('img',{sizes:taille||'(min-width:1000px) 40vw, 100vw',srcset:`${w.src}-p.jpg 1000w, ${w.src}-g.jpg 2400w`,src:w.src+'-p.jpg',alt:d(w.alt||''),decoding:'async'}):el('div',{className:'vide'});e.style.aspectRatio=w.r;e.style.setProperty('--r',w.r);e.style.background=teinte(p.g,i);if(w.r<1)e.classList.add('haut');return e};
+const visuel=(p,i,taille)=>{const w=p.vues[i],e=w.video?boucle(w):w.src?el('img',{loading:taille?'lazy':'eager',sizes:taille||'(min-width:1000px) 40vw, 100vw',srcset:`${w.src}-p.jpg 1000w, ${w.src}-g.jpg 2400w`,src:w.src+'-p.jpg',alt:d(w.alt||''),decoding:'async'}):el('div',{className:'vide'});e.style.aspectRatio=w.r;e.style.setProperty('--r',w.r);e.style.background=teinte(p.g,i);if(w.r<1)e.classList.add('haut');return e};
 /* les phrases de rôle et de crédits finissent par un point */
 const point=t=>/[.!?…]$/.test(t)?t:t+'.';
 const legende=(p,an=1)=>el('div',{className:'txt'},el('h2',{textContent:d(p.t)}),...(p.s?[el('p',{textContent:d(p.s)})]:[]),el('p',{className:'m',textContent:d(NOMS[p.cat])+(!an?'':p.a?`, ${p.a}`:p.id.startsWith('projet-')?`, ${d(ANNEE)}`:'')}));
@@ -415,8 +415,10 @@ const visibles=new Set();
 const lance=v=>{if(!v.isConnected||!v.paused)return;v.muted=true;v.play().catch(()=>{v.addEventListener('canplay',()=>{if(visibles.has(v))v.play().catch(()=>{})},{once:true})})};
 const vueVideo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting){visibles.add(v);v.preload='auto';lance(v)}else{visibles.delete(v);v.pause()}}),{threshold:0,rootMargin:'150px 0px'});
 setInterval(()=>{if(document.hidden)return;visibles.forEach(v=>v.isConnected?lance(v):visibles.delete(v))},1000);
-const relance=()=>visibles.forEach(lance);document.addEventListener('visibilitychange',()=>{if(!document.hidden)relance()});addEventListener('pageshow',relance);addEventListener('touchstart',relance,{passive:true,once:true});
-const boucle=w=>{const v=el('video',{muted:true,defaultMuted:true,loop:true,playsInline:true,preload:'metadata',poster:w.src?w.src+'-p.jpg':'',src:w.video,disablePictureInPicture:true});
+const relance=()=>visibles.forEach(lance);document.addEventListener('visibilitychange',()=>{if(!document.hidden)relance()});addEventListener('pageshow',relance);['touchend','click'].forEach(t=>addEventListener(t,relance,{passive:true}));
+/* le cheval de l'accueil passe avant tout : les grandes images attendent qu'il ait démarré (4 s au plus) */
+let boucleLancee;const chevalParti=new Promise(r=>boucleLancee=r);
+const boucle=w=>{const v=el('video',{muted:true,defaultMuted:true,loop:true,autoplay:!!w.tot,playsInline:true,preload:w.tot?'auto':'none',poster:w.src?w.src+'-p.jpg':'',src:w.video,disablePictureInPicture:true});if(w.tot){v.addEventListener('playing',boucleLancee,{once:true});setTimeout(boucleLancee,4000)}
   v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-label',d(w.alt||''));vueVideo.observe(v);return v};
 /* filtres */
 const NOMS={Tout:["All","Tout"],Photo:["Photography","Photographie"],Illustration:"Illustration",Musique:["Music","Musique"],GIF:["2D animation","Animation 2D"]};
@@ -452,12 +454,12 @@ function index(){
     /* vignette musique : les pochettes défilent vite, comme un gif ; elles sont toutes chargées avant de démarrer */
     if(p.id==='music'&&im.tagName==='IMG'&&!calme.matches){const srcs=projets.filter(q=>q.cat==='Musique').map(a=>a.vues[0].src+'-p.jpg');let k=Math.max(0,srcs.indexOf(p.vues[0].src+'-p.jpg'));
       im.removeAttribute('srcset');im.removeAttribute('sizes');im.src=srcs[k];im.style.objectFit='cover';
-      Promise.all(srcs.map(u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})})).then(()=>{clearInterval(index.defile);index.defile=setInterval(()=>{if($('#liste').hidden||!im.isConnected)return;k=(k+1)%srcs.length;im.src=srcs[k]},320)})}
+      (liste.some(q=>q.tuile?.tot)?chevalParti:Promise.resolve()).then(()=>Promise.all(srcs.map(u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})}))).then(()=>{clearInterval(index.defile);index.defile=setInterval(()=>{if($('#liste').hidden||!im.isConnected)return;k=(k+1)%srcs.length;im.src=srcs[k]},320)})}
     /* grille : la petite image s'affiche d'un coup, la grande ne la remplace qu'une fois entièrement décodée (pas d'image à moitié chargée) */
     else if(im.tagName==='IMG'&&im.srcset){const g=im.srcset.match(/(\S+) 2400w/)[1];im.removeAttribute('srcset');im.removeAttribute('sizes');
-      if(!im.complete){im.style.opacity=0;const p0=im.src,n=new Image();n.src=p0;n.decode().catch(()=>{}).then(()=>{im.style.opacity=''})}
+      if(!im.complete){im.style.opacity=0;['load','error'].forEach(t=>im.addEventListener(t,()=>{im.style.opacity=''},{once:true}))}
       const besoin=()=>(im.clientWidth||innerWidth/(large.matches?3:1))*devicePixelRatio>1050;
-      if(besoin()){const h=new Image();h.src=g;h.decode().then(()=>{if(im.isConnected)im.src=g}).catch(()=>{})}}
+      if(besoin())(liste.some(q=>q.tuile?.tot)?chevalParti:Promise.resolve()).then(()=>{if(!im.isConnected)return;const h=new Image();h.src=g;h.decode().then(()=>{if(im.isConnected)im.src=g}).catch(()=>{})})}
     const a=el('a',{href:lien(p.id)},legende(p,0),el('div',{className:p.duo?'boite':'apercu'},im)),li=el('li',{className:p.duo?'duo':''},a);
     return li});
   /* grand écran : trois colonnes indépendantes ; chaque projet va dans la colonne la moins haute, sans trou sous les images horizontales */
@@ -584,7 +586,7 @@ $('#avance').oninput=e=>{placer(e.target.value/1000*son.duration)};
 function musique(p){
   flux.replaceChildren(...albums.map((a,i)=>{const im=visuel(a,0,'(min-width:1000px) 30vw, 64vw');
     /* pochettes : une seule image de 1000 px, nette sur tous les écrans à cette taille, qui s'affiche d'un coup */
-    if(im.tagName==='IMG'){im.removeAttribute('srcset');im.removeAttribute('sizes');im.src=a.vues[0].src+'-p.jpg';im.fetchPriority='high';im.decoding='sync'}
+    if(im.tagName==='IMG'){im.removeAttribute('srcset');im.removeAttribute('sizes');im.loading='eager';im.src=a.vues[0].src+'-p.jpg';im.fetchPriority='high';im.decoding='sync'}
     const b=el('button',{onclick:()=>aller(i)},el('span',{className:'pochette'},im));b.setAttribute('aria-label',`${d(a.t)}, ${i+1} / ${albums.length}`);return b}));
   montrer('#lecteur');if(p)alb=albums.indexOf(p);else if(!musique.vu)alb=Math.floor(albums.length/2);musique.vu=true;const n=alb;aller(n,'instant');alb=n;fiche();pente();
 }
