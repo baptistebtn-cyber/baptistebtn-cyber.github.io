@@ -412,10 +412,10 @@ const teinte=(g,i)=>`color-mix(in srgb,${g},${i%2?'#fff':'#000'} ${[0,14,9,22,5,
 const visuel=(p,i,taille)=>{const w=p.vues[i],e=w.video?boucle(w):w.src?el('img',{loading:taille?'lazy':'eager',sizes:taille||'(min-width:1000px) 40vw, 100vw',srcset:`${w.src}-p.jpg 1000w, ${w.src}-g.jpg 2400w`,src:w.src+'-p.jpg',alt:d(w.alt||''),decoding:'async'}):el('div',{className:'vide'});e.style.aspectRatio=w.r;e.style.setProperty('--r',w.r);e.style.background=teinte(p.g,i);if(w.r<1)e.classList.add('haut');return e};
 /* les phrases de rôle et de crédits finissent par un point */
 const point=t=>/[.!?…]$/.test(t)?t:t+'.';
-/* noms d'artiste et titres de musique : jamais traduits par Google Traduction */
+/* noms d'artiste, titres de musique et de projets : jamais traduits par Google Traduction */
 const credit=t=>{const i=t.lastIndexOf(', ');return i<0?[t]:[el('span',{translate:false,textContent:t.slice(0,i)}),t.slice(i)]};
 $('title').translate=false;
-const legende=(p,an=1)=>el('div',{className:'txt'},el('h2',{translate:p.cat!=='Musique',textContent:d(p.t)}),...(p.s?[el('p',{},...(p.cat==='Musique'?credit(d(p.s)):[d(p.s)]))]:[]),el('p',{className:'m',textContent:d(NOMS[p.cat])+(!an?'':p.a?`, ${p.a}`:p.id.startsWith('projet-')?`, ${d(ANNEE)}`:'')}));
+const legende=(p,an=1)=>el('div',{className:'txt'},el('h2',{translate:false,textContent:d(p.t)}),...(p.s?[el('p',{},...(p.cat==='Musique'?credit(d(p.s)):[d(p.s)]))]:[]),el('p',{className:'m',textContent:d(NOMS[p.cat])+(!an?'':p.a?`, ${p.a}`:p.id.startsWith('projet-')?`, ${d(ANNEE)}`:'')}));
 
 /* boucles vidéo : muettes, en lecture seulement quand on les voit */
 /* boucles vidéo : elles jouent dès qu'elles sont visibles, et on réessaie tant qu'elles n'ont pas démarré
