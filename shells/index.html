@@ -62,7 +62,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
 @media(min-width:1000px){.dans-projet .entete{padding-bottom:var(--g)}.dans-projet .retour{display:block!important;grid-column:4;grid-row:1}.dans-projet .liens{display:flex}}
 </style>
 <header class="entete">
-  <a href="#index" data-r="">Baptiste Boutin</a>
+  <a href="#index" data-r="" translate="no">Baptiste Boutin</a>
   <a class="retour" href="#index" data-r="" data-fr="Tous les projets">All projects</a>
   <div class="filtres" id="filtres" role="group" aria-label="Filter projects"></div>
   <div class="liens"><a href="#about" data-r="about" data-fr="À propos">About</a><a href="#contact" data-r="contact">Contact</a><button id="langue" lang="fr" aria-label="Passer le site en français">FR</button></div>
@@ -156,8 +156,8 @@ main{padding:0 var(--g) 96px;min-height:70vh}
 </style>
   <article id="lecteur" hidden>
     <div id="flux"></div>
-    <div class="info" aria-live="polite"><h2 id="alb"></h2><p id="alb-s"></p><p class="m" id="etat"></p></div>
-    <div class="barre"><input type="range" id="avance" min="0" max="1000" value="0" disabled><div class="temps"><span id="t1">0:00</span><span id="cours"></span><span id="t2">0:00</span></div></div>
+    <div class="info" aria-live="polite"><h2 id="alb" translate="no"></h2><p id="alb-s"></p><p class="m" id="etat"></p></div>
+    <div class="barre"><input type="range" id="avance" min="0" max="1000" value="0" disabled><div class="temps"><span id="t1">0:00</span><span id="cours" translate="no"></span><span id="t2">0:00</span></div></div>
     <div class="touches"><button id="av"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 6v18L3 15zM27 6v18L15 15z"/></svg></button><button id="jouer"></button><button id="ap"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 6v18l12-9zM15 6v18l12-9z"/></svg></button></div>
     <ul id="pistes"></ul>
   </article>
@@ -209,7 +209,7 @@ body{--mini:0px}body.ecoute{--mini:64px;padding-bottom:var(--mini)}
 body:not(.ecoute) #mini{display:none}
 @media(min-width:1000px){#mini time{display:block}#mini .titre{flex:0 1 auto;margin-right:auto}#mini{padding-right:var(--g)}}
 </style>
-<aside id="mini"><input type="range" id="mini-p" min="0" max="1000" value="0"><div id="mini-l" hidden></div><button class="titre" id="mini-o" aria-expanded="false" aria-controls="mini-l"><img alt="" width="44" height="44"><div><span id="mini-t"></span><span id="mini-a"></span></div></button><time></time><button id="mini-r"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 6v18L3 15zM27 6v18L15 15z"/></svg></button><button id="mini-j"></button><button id="mini-s"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 6v18l12-9zM15 6v18l12-9z"/></svg></button><button class="x" id="mini-x"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 8l14 14M22 8L8 22"/></svg></button></aside>
+<aside id="mini"><input type="range" id="mini-p" min="0" max="1000" value="0"><div id="mini-l" hidden></div><button class="titre" id="mini-o" aria-expanded="false" aria-controls="mini-l"><img alt="" width="44" height="44"><div><span id="mini-t" translate="no"></span><span id="mini-a" translate="no"></span></div></button><time></time><button id="mini-r"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 6v18L3 15zM27 6v18L15 15z"/></svg></button><button id="mini-j"></button><button id="mini-s"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 6v18l12-9zM15 6v18l12-9z"/></svg></button><button class="x" id="mini-x"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 8l14 14M22 8L8 22"/></svg></button></aside>
 
 
 
@@ -408,7 +408,10 @@ const teinte=(g,i)=>`color-mix(in srgb,${g},${i%2?'#fff':'#000'} ${[0,14,9,22,5,
 const visuel=(p,i,taille)=>{const w=p.vues[i],e=w.video?boucle(w):w.src?el('img',{loading:taille?'lazy':'eager',sizes:taille||'(min-width:1000px) 40vw, 100vw',srcset:`${w.src}-p.jpg 1000w, ${w.src}-g.jpg 2400w`,src:w.src+'-p.jpg',alt:d(w.alt||''),decoding:'async'}):el('div',{className:'vide'});e.style.aspectRatio=w.r;e.style.setProperty('--r',w.r);e.style.background=teinte(p.g,i);if(w.r<1)e.classList.add('haut');return e};
 /* les phrases de rôle et de crédits finissent par un point */
 const point=t=>/[.!?…]$/.test(t)?t:t+'.';
-const legende=(p,an=1)=>el('div',{className:'txt'},el('h2',{textContent:d(p.t)}),...(p.s?[el('p',{textContent:d(p.s)})]:[]),el('p',{className:'m',textContent:d(NOMS[p.cat])+(!an?'':p.a?`, ${p.a}`:p.id.startsWith('projet-')?`, ${d(ANNEE)}`:'')}));
+/* noms d'artiste et titres de musique : jamais traduits par Google Traduction */
+const credit=t=>{const i=t.lastIndexOf(', ');return i<0?[t]:[el('span',{translate:false,textContent:t.slice(0,i)}),t.slice(i)]};
+$('title').translate=false;
+const legende=(p,an=1)=>el('div',{className:'txt'},el('h2',{translate:p.cat!=='Musique',textContent:d(p.t)}),...(p.s?[el('p',{},...(p.cat==='Musique'?credit(d(p.s)):[d(p.s)]))]:[]),el('p',{className:'m',textContent:d(NOMS[p.cat])+(!an?'':p.a?`, ${p.a}`:p.id.startsWith('projet-')?`, ${d(ANNEE)}`:'')}));
 
 /* boucles vidéo : muettes, en lecture seulement quand on les voit */
 /* boucles vidéo : elles jouent dès qu'elles sont visibles, et on réessaie tant qu'elles n'ont pas démarré
@@ -546,14 +549,14 @@ let vise2=null;const pasF=()=>flux.children[0].getBoundingClientRect().width;
 /* défilement natif : inertie et calage gérés par le système */
 const aller=(i,b=doux())=>{i=Math.max(0,Math.min(albums.length-1,i));if($('#lecteur').hidden){alb=i;return}flux.scrollTo({left:Math.round(o0()+i*pasF()),behavior:b})};
 const enCours=(a,n)=>choisi&&choisi[0]===a&&choisi[1]===n;
-function fiche(){const a=albums[alb];$('#alb').textContent=d(a.t);$('#alb-s').textContent=d(a.s);$('#etat').textContent=a.a||d(ANNEE).replace(/^./,c=>c.toUpperCase());
-  $('#pistes').replaceChildren(...a.sons.map((m,n)=>{const b=el('button',{onclick:()=>enCours(alb,n)&&son.hasAttribute('src')?bascule():lire(alb,n)},el('b',{style:'font-weight:inherit',textContent:d(m.t)}),el('span',{textContent:m.src?m.d||'':d(['Coming soon','À venir'])}));b.setAttribute('aria-current',!!enCours(alb,n));return el('li',{},b)}));
+function fiche(){const a=albums[alb];$('#alb').textContent=d(a.t);$('#alb-s').replaceChildren(...credit(d(a.s)));$('#etat').textContent=a.a||d(ANNEE).replace(/^./,c=>c.toUpperCase());
+  $('#pistes').replaceChildren(...a.sons.map((m,n)=>{const b=el('button',{onclick:()=>enCours(alb,n)&&son.hasAttribute('src')?bascule():lire(alb,n)},el('b',{style:'font-weight:inherit',translate:false,textContent:d(m.t)}),el('span',{textContent:m.src?m.d||'':d(['Coming soon','À venir'])}));b.setAttribute('aria-current',!!enCours(alb,n));return el('li',{},b)}));
   [...flux.children].forEach((e,i)=>e.setAttribute('aria-current',i===alb));boutons()}
 const boutons=()=>{const on=!son.paused;$('#jouer').innerHTML=`<svg viewBox="0 0 30 30" aria-hidden="true"><path d="${on?'M7 5h6v20H7zM17 5h6v20h-6z':'M7 4v22l18-11z'}"/></svg>`;$('#jouer').ariaLabel=$('#mini-j').ariaLabel=on?d(['Pause','Pause']):d(['Play','Lecture']);$('#mini-j').innerHTML=$('#jouer').innerHTML;$('#mini-r').ariaLabel=d(['Previous track','Morceau précédent']);$('#mini-p').ariaLabel=d(['Position in track','Position dans le morceau']);$('#mini-o').title=d(['Show tracks','Afficher les morceaux']);$('#mini-s').ariaLabel=d(['Next track','Morceau suivant']);$('#mini-x').ariaLabel=d(['Stop and close the player','Arrêter et fermer le lecteur']);$('#mini').ariaLabel=d(['Now playing','En cours de lecture']);$('#av').ariaLabel=d(['Previous track','Morceau précédent']);$('#ap').ariaLabel=d(['Next track','Morceau suivant']);$('#avance').ariaLabel=d(['Position in track','Position dans le morceau'])};
 function lire(a,n){const m=albums[a].sons[n];choisi=[a,n];piste=n;if(m.src){son.src=m.src;son.play().catch(()=>{})}else{son.pause();son.removeAttribute('src')}$('#avance').disabled=!m.src;fiche();mini()}
 const classe=()=>document.body.classList.toggle('ecoute',!!choisi&&son.hasAttribute('src')&&$('#lecteur').hidden);
 const liste=ouvre=>{$('#mini-l').hidden=!ouvre;$('#mini-o').ariaExpanded=ouvre};
-const morceaux=()=>$('#mini-l').replaceChildren(...albums.flatMap((a,i)=>a.sons.some(m=>m.src)?[el('p',{textContent:d(a.t)}),...a.sons.map((m,n)=>m.src?[m,n]:0).filter(Boolean).map(([m,n])=>{const b=el('button',{onclick:()=>{if(enCours(i,n))son.paused?son.play():son.pause();else{aller(i);lire(i,n)}}},d(m.t),el('span',{textContent:m.d||''}));b.setAttribute('aria-current',!!enCours(i,n));return b})]:[]));
+const morceaux=()=>$('#mini-l').replaceChildren(...albums.flatMap((a,i)=>a.sons.some(m=>m.src)?[el('p',{translate:false,textContent:d(a.t)}),...a.sons.map((m,n)=>m.src?[m,n]:0).filter(Boolean).map(([m,n])=>{const b=el('button',{translate:false,onclick:()=>{if(enCours(i,n))son.paused?son.play():son.pause();else{aller(i);lire(i,n)}}},d(m.t),el('span',{textContent:m.d||''}));b.setAttribute('aria-current',!!enCours(i,n));return b})]:[]));
 function mini(){classe();$('#cours').textContent=choisi?d(albums[choisi[0]].sons[choisi[1]].t):'';if(!document.body.classList.contains('ecoute'))liste(false);morceaux();if(!choisi||!son.hasAttribute('src'))return;const a=albums[choisi[0]],m=a.sons[choisi[1]],art=d(a.s).replace(/, [^,]*$/,''),w=a.vues[0].src;
   $('#mini-t').textContent=d(m.t);$('#mini-a').textContent=art;const im=$('#mini img'),u=w?w+'-p.jpg':'';if(im.getAttribute('src')!==u)im.src=u;
   if('mediaSession'in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:d(m.t),artist:art,album:d(a.t),artwork:w?[{src:new URL(u,location.href).href,sizes:'1000x1000',type:'image/jpeg'}]:[]});navigator.mediaSession.setActionHandler('nexttrack',()=>saut(1));navigator.mediaSession.setActionHandler('previoustrack',()=>saut(-1))}}
